@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akıllı Ambalaj Teknolojileri, Tazelik İzleme ve İzlenebilirlik Teknik Raporu</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        deepbg: '#07111c',
+                        panel: '#0d1c2b',
+                        panelLight: '#12263a',
+                        bioPink: '#e84393',
+                        freshGreen: '#57df9a',
+                        coldCyan: '#51d6e8',
+                        warnAmber: '#ffbd59',
+                        alertRed: '#ff647d',
+                        bioPurple: '#ae8aff'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Özel Biyoteknoloji & Soğuk Zincir Cam Efektleri ve Animasyonlar */
+        body {
+            background-color: #07111c;
+            background-image: 
+                radial-gradient(circle at 15% 10%, rgba(232, 67, 147, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 20%, rgba(81, 214, 232, 0.09) 0%, transparent 45%),
+                radial-gradient(circle at 50% 80%, rgba(87, 223, 154, 0.06) 0%, transparent 50%);
+            color: #e8f3fb;
+        }
+
+        .glass-card {
+            background: linear-gradient(155deg, rgba(16, 34, 52, 0.85), rgba(10, 22, 35, 0.92));
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(81, 214, 232, 0.16);
+            box-shadow: 0 10px 35px -10px rgba(0, 0, 0, 0.6);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(81, 214, 232, 0.35);
+        }
+
+        .bio-glow {
+            box-shadow: 0 0 30px rgba(232, 67, 147, 0.25);
+        }
+
+        .cyan-glow {
+            box-shadow: 0 0 30px rgba(81, 214, 232, 0.22);
+        }
+
+        /* Özel Range Slider (pH Laboratuvarı) */
+        input[type=range].ph-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 14px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, 
+                #ff2a6d 0%, 
+                #e84393 25%, 
+                #8e44ad 45%, 
+                #2980b9 60%, 
+                #27ae60 75%, 
+                #57df9a 88%, 
+                #f1c40f 100%);
+            outline: none;
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        input[type=range].ph-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 4px solid #07111c;
+            box-shadow: 0 0 12px rgba(255, 255, 255, 0.8);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        input[type=range].ph-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        /* Zihin Haritası Ağaç Bağlantıları */
+        .mindmap-branch {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Simülasyon Özel Stilleri */
+        .sim-bar {
+            height: 8px;
+            background: #1a3144;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .sim-bar span {
+            display: block;
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.4s ease, background-color 0.4s ease;
+        }
+
+        /* Moleküler Hareket Animasyonu */
+        @keyframes floatMolecule {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(3deg); }
+        }
+        .animate-molecule {
+            animation: floatMolecule 4s ease-in-out infinite;
+        }
+
+        /* Özel Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #07111c;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e3a52;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #51d6e8;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-bioPink selection:text-white">
+
+    <!-- 1. ÜST GEZİNME ÇUBUĞU (STICKY NAVBAR) -->
+    <header class="sticky top-0 z-50 bg-[#07111c]/85 backdrop-blur-xl border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Marka / Portal Logosu -->
+                <a href="#hero" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-bioPink via-bioPurple to-coldCyan p-0.5 shadow-lg">
+                        <div class="w-full h-full bg-[#07111c] rounded-[10px] flex items-center justify-center text-coldCyan font-extrabold text-base group-hover:text-white transition-colors">
+                            <i class="fas fa-microscope"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="block text-sm sm:text-base font-extrabold tracking-wide text-white leading-tight">BIO-SMART <span class="text-coldCyan">PACK</span></span>
+                        <span class="block text-[10px] sm:text-xs text-slate-400 font-mono">TEKNİK RAPOR & SİMÜLASYON PORTALI</span>
+                    </div>
+                </a>
+
+                <!-- Masaüstü Navigasyon -->
+                <nav class="hidden xl:flex items-center gap-6 text-xs font-semibold text-slate-300">
+                    <a href="#bolum-ph" class="hover:text-bioPink transition-colors flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-bioPink"></span>pH İndikatörler</a>
+                    <a href="#ph-laboratuvari" class="hover:text-freshGreen transition-colors flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-freshGreen"></span>pH Simülatörü</a>
+                    <a href="#izlenebilirlik" class="hover:text-coldCyan transition-colors flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-coldCyan"></span>İzlenebilirlik & RFID</a>
+                    <a href="#yapay-zeka" class="hover:text-bioPurple transition-colors flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-bioPurple"></span>AI & XAI Analizi</a>
+                    <a href="#zihin-haritasi" class="hover:text-warnAmber transition-colors flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-warnAmber"></span>Zihin Haritası</a>
+                    <a href="#fresh-guard" class="px-3.5 py-2 rounded-xl bg-coldCyan/15 border border-coldCyan/40 text-coldCyan hover:bg-coldCyan hover:text-deepbg transition-all flex items-center gap-1.5">
+                        <i class="fas fa-snowflake"></i> Fresh Guard Simülasyonu
+                    </a>
+                </nav>
+
+                <!-- Mobil Menü Butonu -->
+                <button id="mobileMenuBtn" aria-label="Menüyü Aç" class="xl:hidden p-3 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 hover:border-coldCyan transition-colors">
+                    <i id="mobileMenuIcon" class="fas fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobil Açılır Menü -->
+        <div id="mobileMenu" class="hidden xl:hidden bg-[#0a1724] border-b border-slate-800 px-4 pt-3 pb-6 space-y-2 shadow-2xl">
+            <a href="#bolum-ph" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800">1-2. Doğal pH İndikatör Filmleri & Matrisler</a>
+            <a href="#ph-laboratuvari" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-semibold text-bioPink hover:bg-slate-800">Etkileşimli pH & Amonyak Kalibrasyon Laboratuvarı</a>
+            <a href="#izlenebilirlik" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800">3-4. Tedarik Zinciri İzlenebilirliği & Barkod/RFID</a>
+            <a href="#yapay-zeka" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800">5. IoT & Yapay Zeka (LSGR & LPCMCI) Analizi</a>
+            <a href="#zihin-haritasi" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-semibold text-warnAmber hover:bg-slate-800">Etkileşimli Zihin Haritası (Mind Map)</a>
+            <a href="#fresh-guard" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-bold bg-coldCyan text-deepbg text-center mt-2">❄️ Fresh Guard Soğuk Zincir Simülasyonu</a>
+            <a href="#tubitak-protokol" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-semibold text-freshGreen hover:bg-slate-800">6. TÜBİTAK Deney Protokolü & Sonuç</a>
+        </div>
+    </header>
+
+    <!-- HERO BÖLÜMÜ -->
+    <section id="hero" class="relative pt-14 pb-20 sm:pt-20 sm:pb-28 overflow-hidden border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Sol Ana Başlık ve Özet -->
+                <div class="lg:col-span-8 space-y-6">
+                    <div class="inline-flex flex-wrap items-center gap-2 px-4 py-2 rounded-full bg-slate-900/90 border border-bioPink/40 text-xs font-mono text-bioPink">
+                        <span class="w-2 h-2 rounded-full bg-bioPink animate-ping"></span>
+                        <span>BİLİMSEL TEKNİK RAPOR & ETKİLEŞİMLİ SİMÜLASYON PLATFORMU</span>
+                    </div>
+
+                    <h1 class="text-2xl sm:text-4xl lg:text-[42px] font-black tracking-tight text-white leading-[1.18]">
+                        AKILLI AMBALAJ TEKNOLOJİLERİ, TAZELİK İZLEME VE <span class="text-transparent bg-clip-text bg-gradient-to-r from-bioPink via-coldCyan to-freshGreen">GIDA TEDARİK ZİNCİRİNDE İZLENEBİLİRLİK</span> TEKNİK RAPORU
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-3xl">
+                        Biyobozunur antosiyanin bazlı kolorimetrik pH indikatör etiketleri, 1D/2D barkod ve RFID otomatik tanımlama mimarileri ile IoT ve açıklanabilir yapay zeka (LSGR & LPCMCI) tabanlı soğuk zincir sıcaklık kırılımı tahminleme sistemlerinin bütüncül teknik analizi.
+                    </p>
+
+                    <!-- Hızlı Geçiş Butonları -->
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <a href="#bolum-ph" class="px-5 py-3.5 rounded-xl bg-gradient-to-r from-bioPink to-purple-600 hover:opacity-95 text-white text-sm font-bold shadow-lg shadow-bioPink/25 transition-all flex items-center gap-2">
+                            <i class="fas fa-book-open"></i>
+                            <span>Teknik Raporu Oku</span>
+                        </a>
+                        <a href="#ph-laboratuvari" class="px-5 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-freshGreen/50 text-freshGreen text-sm font-bold transition-all flex items-center gap-2">
+                            <i class="fas fa-flask"></i>
+                            <span>Etkileşimli pH Laboratuvarı</span>
+                        </a>
+                        <a href="#zihin-haritasi" class="px-5 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-warnAmber/50 text-warnAmber text-sm font-bold transition-all flex items-center gap-2">
+                            <i class="fas fa-project-diagram"></i>
+                            <span>Zihin Haritası</span>
+                        </a>
+                        <a href="#fresh-guard" class="px-5 py-3.5 rounded-xl bg-coldCyan hover:bg-cyan-300 text-deepbg text-sm font-extrabold shadow-lg shadow-coldCyan/20 transition-all flex items-center gap-2">
+                            <i class="fas fa-gamepad"></i>
+                            <span>Fresh Guard Simülasyonu</span>
+                        </a>
+                        <a href="#tubitak-protokol" class="px-5 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 text-sm font-semibold transition-all flex items-center gap-2">
+                            <i class="fas fa-vials"></i>
+                            <span>TÜBİTAK Deney Protokolü & Video Özeti</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Sağ Özet İstatistik Kartları -->
+                <div class="lg:col-span-4 grid grid-cols-2 gap-4">
+                    <div class="glass-card p-5 rounded-2xl border-l-4 border-l-bioPink">
+                        <span class="text-xs font-mono text-slate-400">OPTİMUM FORMÜLASYON</span>
+                        <div class="text-2xl font-black text-bioPink mt-1">S/P/DES/3A</div>
+                        <p class="text-xs text-slate-300 mt-1">%3 Antosiyanin • WVTR: 78,11 g/m²·gün</p>
+                    </div>
+                    <div class="glass-card p-5 rounded-2xl border-l-4 border-l-freshGreen">
+                        <span class="text-xs font-mono text-slate-400">TAZELİK GEÇİŞİ</span>
+                        <div class="text-2xl font-black text-freshGreen mt-1">pH 6.0 → 8.0</div>
+                        <p class="text-xs text-slate-300 mt-1">Parlak Pembeden Koyu Yeşile Renk Kayması</p>
+                    </div>
+                    <div class="glass-card p-5 rounded-2xl border-l-4 border-l-coldCyan">
+                        <span class="text-xs font-mono text-slate-400">YAPAY ZEKA DOĞRULUĞU</span>
+                        <div class="text-2xl font-black text-coldCyan mt-1">R² = 0,9835</div>
+                        <p class="text-xs text-slate-300 mt-1">ELM & Hibrit LSGR (~0,9°C Sapma)</p>
+                    </div>
+                    <div class="glass-card p-5 rounded-2xl border-l-4 border-l-bioPurple">
+                        <span class="text-xs font-mono text-slate-400">NEDENSELLİK ANALİZİ</span>
+                        <div class="text-2xl font-black text-bioPurple mt-1">LPCMCI</div>
+                        <p class="text-xs text-slate-300 mt-1">τ_max=2 • Gecikmeli Sıcaklık & Nem</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-24">
+
+        <!-- ===================================================================== -->
+        <!-- BÖLÜM 1 & 2: DOĞAL KOLORİMETRİK pH-DUYARLI GÖSTERGE ETİKETLERİ         -->
+        <!-- ===================================================================== -->
+        <section id="bolum-ph" class="space-y-12 scroll-mt-24">
+            <div class="border-b border-slate-800 pb-6">
+                <span class="text-xs font-mono uppercase tracking-widest text-bioPink font-bold">BÖLÜM 01 & 02 // MALZEME BİLİMİ & BİYOPOLİMER KİMYASI</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2">
+                    Doğal Kolorimetrik pH-Duyarlı Gösterge Etiketleri ve Çalışma Mekanizmaları
+                </h2>
+                <p class="text-slate-300 mt-3 max-w-4xl leading-relaxed">
+                    Klasik indikatör formülasyonlarında kullanılan sentetik boyalar, ambalaj materyalinden gıda maddesine toksik bileşen sızdırma (<strong class="text-bioPink">leaching</strong>) riski taşımaktadır. Bu riski ortadan kaldırmak üzere geliştirilen biyobozunur polimer matrisli doğal pH gösterge etiketleri, gıda ambalajı açılmadan tazelik ve bozulma safhalarını gerçek zamanlı görsel renk değişimleriyle bildirir.
+                </p>
+            </div>
+
+            <!-- Doğal Renklendiriciler ve Biyo-Polimer Matris Kartları -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Sol: Doğal Renklendiriciler & Siyah Havuç Kimyası -->
+                <div class="lg:col-span-7 glass-card p-6 sm:p-8 rounded-3xl space-y-6">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xl font-bold text-white flex items-center gap-2.5">
+                            <i class="fas fa-seedling text-bioPink"></i>
+                            <span>Doğal Antosiyanin Kaynakları & Moleküler Yapı</span>
+                        </h3>
+                        <span class="px-3 py-1 rounded-full text-xs font-mono bg-bioPink/15 text-bioPink border border-bioPink/30">16 Antosiyanidin Türevi</span>
+                    </div>
+
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Antosiyaninler, antosiyanidinlerin glikozitleridir ve bulundukları ortama parlak kırmızı, mor, pembe ve mavi tonlarını verirler. Doğada bağlı şekerlerle 16 farklı türev halinde bulunurlar; en yaygın türev <strong class="text-white">siyanidin 3-glikozit</strong>'tir.
+                    </p>
+
+                    <!-- 8 Doğal Kaynak Grid -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+                        <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+                            <span class="font-bold text-bioPink block">Kırmızı Lahana</span>
+                            <span class="text-slate-400 text-[11px] italic">Brassica oleracea</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+                            <span class="font-bold text-bioPurple block">Siyah Havuç</span>
+                            <span class="text-slate-400 text-[11px] italic">Daucus carota</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+                            <span class="font-bold text-indigo-400 block">Siyah Dut</span>
+                            <span class="text-slate-400 text-[11px] italic">Morus nigra</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+                            <span class="font-bold text-rose-400 block">Kırmızı Pancar</span>
+                            <span class="text-slate-400 text-[11px] italic">Beta vulgaris</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+                            <span class="font-bold text-fuchsia-400 block">Arnebia euchroma</span>
+                            <span class="text-slate-400 text-[11px]">Kök ekstresi</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+                            <span class="font-bold text-slate-200 block">Siyah Fasulye</span>
+                            <span class="text-slate-400 text-[11px]">Tohumu kabuğu</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+                            <span class="font-bold text-warnAmber block">Zerdeçal</span>
+                            <span class="text-slate-400 text-[11px]">Nano-kurkumin</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+                            <span class="font-bold text-freshGreen block">Zingiber striolatum</span>
+                            <span class="text-slate-400 text-[11px]">Diels ekstresi</span>
+                        </div>
+                    </div>
+
+                    <!-- Siyah Havuç Kimyasal Profili Vurgu Kutusu -->
+                    <div class="p-4 rounded-2xl bg-gradient-to-r from-purple-950/60 to-pink-950/40 border border-bioPink/30 space-y-2">
+                        <div class="flex items-center gap-2 text-sm font-bold text-white">
+                            <i class="fas fa-atom text-bioPink"></i>
+                            <span>Siyah Havuç (Daucus carota ssp. sativus var. atrorubens Alef.) Biyokimyası</span>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Asillenmiş antosiyanin bakımından zengindir. Baskın yapısı <strong>siyanidin-3-ksilozil-glukozil-galaktozid'in ferulik asit türevi</strong> olup; ferulik, kafeik ve p-kumarik asit ile asillenmiş moleküllerden oluşur. Bileşiminde <strong>%86–89 su</strong>, Ca, P, Fe, Mg mineralleri ile tiamin, riboflavin, niasin, folik asit, askorbik asit ve alfa-tokoferol vitaminleri yer alır.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Sağ: Biyo-Polimer Matris Kombinasyonları & FTIR -->
+                <div class="lg:col-span-5 glass-card p-6 sm:p-8 rounded-3xl flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <h3 class="text-xl font-bold text-white flex items-center gap-2.5">
+                            <i class="fas fa-layer-group text-coldCyan"></i>
+                            <span>Biyo-Polimer Matris Sistemleri</span>
+                        </h3>
+                        <p class="text-sm text-slate-300">
+                            pH duyarlı etiketlerin sentezinde gıdaya zarar vermeyen, doğada çözünür taşıyıcı matrisler kullanılır:
+                        </p>
+
+                        <ul class="space-y-2.5 text-sm">
+                            <li class="p-3 rounded-xl bg-slate-900/90 border border-coldCyan/30 flex items-center justify-between">
+                                <span class="font-semibold text-white">Nişasta / Pektin / DES</span>
+                                <span class="text-xs font-mono text-coldCyan">Derin Ötektik Çözücü</span>
+                            </li>
+                            <li class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between">
+                                <span class="font-semibold text-slate-200">Kitosan / Jelatin</span>
+                                <span class="text-xs font-mono text-slate-400">Biyofilm Matrisi</span>
+                            </li>
+                            <li class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between">
+                                <span class="font-semibold text-slate-200">κ-Karragenan / CMC</span>
+                                <span class="text-xs font-mono text-slate-400">Karboksimetil Selüloz</span>
+                            </li>
+                            <li class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between">
+                                <span class="font-semibold text-slate-200">Konjak Glukomannan / Zein</span>
+                                <span class="text-xs font-mono text-slate-400">Hidrofobik Bariyer</span>
+                            </li>
+                            <li class="p-3 rounded-xl bg-slate-900/90 border border-warnAmber/30 flex items-center justify-between">
+                                <span class="font-semibold text-white">Kitosan / Nano-kurkumin / Siyah Dut</span>
+                                <span class="text-xs font-mono text-warnAmber">C04 Sinerjik Sistem</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-900/95 border border-coldCyan/25 text-xs text-slate-300 space-y-1.5">
+                        <div class="font-bold text-coldCyan flex items-center gap-2">
+                            <i class="fas fa-wave-square"></i>
+                            <span>FTIR Spektroskopisi & Amonyak Duyarlılığı</span>
+                        </div>
+                        <p>
+                            FTIR analizleri biyo-polimer matris, DES ve antosiyanin molekülleri arasında <strong>hidrojen bağlarının</strong> kurulduğunu doğrular. Proteinli gıdalar bozulurken açığa çıkan uçucu amonyak buharı, S/P/DES/3A etiketini parlak pembeden koyu yeşile dönüştürür.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===================================================================== -->
+            <!-- ETKİLEŞİMLİ pH & AMONYAK RENK KALİBRASYON LABORATUVARI (JS WIDGET)    -->
+            <!-- ===================================================================== -->
+            <div id="ph-laboratuvari" class="glass-card p-6 sm:p-10 rounded-3xl border-2 border-bioPink/40 bio-glow scroll-mt-24">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800 pb-6 mb-8">
+                    <div>
+                        <span class="px-3 py-1 rounded-full text-xs font-mono bg-bioPink/20 text-bioPink font-bold">ETKİLEŞİMLİ LABORATUVAR MODÜLÜ</span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">
+                            pH & Amonyak Buharı Renk Kalibrasyon Simülatörü (pH 2.0 – 12.0)
+                        </h3>
+                        <p class="text-sm text-slate-300 mt-1">
+                            Kaydırıcıyı hareket ettirerek veya hazır senaryo butonlarını kullanarak antosiyanin bazlı S/P/DES/3A etiketinin pH ve uçucu amin (NH₃) değişimine verdiği gerçek zamanlı renk tepkisini, RGB değerlerini ve mobil uygulama kararını inceleyin.
+                        </p>
+                    </div>
+
+                    <!-- Hızlı Senaryo Butonları -->
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="setPhPreset(3.0)" class="px-3.5 py-2 rounded-xl bg-rose-600/20 border border-rose-500/40 text-rose-300 text-xs font-bold hover:bg-rose-600 hover:text-white transition-all">Asidik / Süt Laktik Asit (pH 3.0)</button>
+                        <button onclick="setPhPreset(6.0)" class="px-3.5 py-2 rounded-xl bg-bioPink/20 border border-bioPink/50 text-bioPink text-xs font-bold hover:bg-bioPink hover:text-white transition-all">Taze Salata / Et (pH 6.0)</button>
+                        <button onclick="setPhPreset(7.2)" class="px-3.5 py-2 rounded-xl bg-purple-600/20 border border-purple-500/40 text-purple-300 text-xs font-bold hover:bg-purple-600 hover:text-white transition-all">Başlangıç Bozulma (pH 7.2)</button>
+                        <button onclick="setPhPreset(8.5)" class="px-3.5 py-2 rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-freshGreen text-xs font-bold hover:bg-emerald-600 hover:text-deepbg transition-all">Amonyak / Bozulma (pH 8.5)</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Sol Kontrol Paneli -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <div class="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <label for="phRangeSlider" class="text-sm font-bold text-white">Ortam pH Değeri (Tepe Boşluğu)</label>
+                                <span id="phValueDisplay" class="text-2xl font-black font-mono text-bioPink">pH 6.0</span>
+                            </div>
+
+                            <input type="range" id="phRangeSlider" min="2.0" max="12.0" step="0.1" value="6.0" class="ph-slider">
+
+                            <div class="flex justify-between text-[11px] font-mono text-slate-400">
+                                <span>pH 2.0 (Kuvvetli Asit)</span>
+                                <span>pH 7.0 (Nötr)</span>
+                                <span>pH 12.0 (Kuvvetli Baz)</span>
+                            </div>
+                        </div>
+
+                        <!-- Amonyak & Bekleme Süresi Göstergeleri -->
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                            <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800">
+                                <span class="text-[11px] font-mono text-slate-400 block">UÇUCU AMONYAK (NH₃)</span>
+                                <strong id="nh3Level" class="text-lg font-extrabold text-coldCyan mt-1 block">4 ppm (Düşük)</strong>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800">
+                                <span class="text-[11px] font-mono text-slate-400 block">22°C BEKLEME SÜRESİ</span>
+                                <strong id="storageHours" class="text-lg font-extrabold text-white mt-1 block">0 - 4 Saat</strong>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 col-span-2 sm:col-span-1">
+                                <span class="text-[11px] font-mono text-slate-400 block">DİJİTAL RGB KODU</span>
+                                <strong id="rgbCodeDisplay" class="text-sm font-mono font-bold text-bioPink mt-1.5 block">RGB(232, 67, 147)</strong>
+                            </div>
+                        </div>
+
+                        <!-- Kimyasal Yapı Açıklaması -->
+                        <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 text-xs text-slate-300 space-y-1">
+                            <span class="font-bold text-white block"><i class="fas fa-dna text-bioPurple mr-1.5"></i>Antosiyanin Moleküler Konformasyon Durumu:</span>
+                            <p id="chemicalStateText">Flavilyum katyonu ve kinonoidal baz dengesi: Parlak pembe-kırmızı ışık yansıması. Gıda taze ve mikrobiyal aktivite güvenli sınırda.</p>
+                        </div>
+                    </div>
+
+                    <!-- Sağ Canlı Akıllı Ambalaj & Mobil Uygulama Önizlemesi -->
+                    <div class="lg:col-span-6">
+                        <div class="p-6 rounded-3xl bg-[#091522] border border-slate-700/80 shadow-inner space-y-5">
+                            <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+                                <span><i class="fas fa-box-open text-coldCyan mr-1.5"></i>AKILLI GIDA AMBALAJI ETİKET ÖNİZLEMESİ</span>
+                                <span>S/P/DES/3A FİLM</span>
+                            </div>
+
+                            <!-- Fiziksel Etiket Simülasyonu -->
+                            <div class="p-5 rounded-2xl bg-slate-100 text-slate-900 shadow-xl border-2 border-slate-300 space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs"><i class="fas fa-leaf"></i></span>
+                                        <div>
+                                            <div class="text-xs font-black tracking-tight text-slate-900">SMART FOOD PACKAGING</div>
+                                            <div class="text-[10px] font-semibold text-slate-600">pH-Sensitive Anthocyanin Indicator Label</div>
+                                        </div>
+                                    </div>
+                                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-bold">Biodegradable</span>
+                                </div>
+
+                                <!-- Dinamik Renk Değiştiren İndikatör Şeridi -->
+                                <div class="flex items-center gap-4 py-2">
+                                    <div id="indicatorSwatch" class="w-24 h-24 rounded-2xl shadow-inner border-2 border-black/15 transition-colors duration-300 flex flex-col items-center justify-center text-white font-black text-xs text-center p-2" style="background-color: rgb(232, 67, 147);">
+                                        <span id="swatchLabel">TAZE</span>
+                                        <span id="swatchPh" class="text-[10px] font-mono opacity-90 mt-0.5">pH 6.0</span>
+                                    </div>
+
+                                    <div class="flex-1 space-y-2">
+                                        <div class="text-xs font-bold text-slate-700">Referans Renk Skalası:</div>
+                                        <div class="h-4 w-full rounded-lg bg-gradient-to-r from-[#ff2a6d] via-[#8e44ad] to-[#27ae60] border border-slate-300"></div>
+                                        <div class="flex justify-between text-[10px] font-bold text-slate-600">
+                                            <span>Taze (pH &lt; 6.5)</span>
+                                            <span>Orta (pH 7.0)</span>
+                                            <span>Bozulma (pH &gt; 7.5)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Mobil Renk Analiz Uygulaması Çıktısı -->
+                            <div id="mobileAppAlert" class="p-4 rounded-2xl bg-emerald-950/70 border border-freshGreen/50 flex items-center justify-between gap-4 transition-all">
+                                <div class="flex items-center gap-3">
+                                    <div id="mobileAlertIcon" class="w-10 h-10 rounded-xl bg-freshGreen text-deepbg flex items-center justify-center text-lg font-bold">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <div>
+                                        <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block">MOBİL RENK ANALİZİ (COLOR GRAB PROTOTİP)</span>
+                                        <strong id="mobileAlertTitle" class="text-sm sm:text-base font-extrabold text-freshGreen">TÜKETİME UYGUN — Taze Ürün</strong>
+                                        <p id="mobileAlertDesc" class="text-xs text-slate-300">Soğuk zincir korunmuş, uçucu amin birikimi yok.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formülasyon Performans Karşılaştırma Tablosu -->
+            <div class="glass-card p-6 sm:p-8 rounded-3xl space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-xl font-bold text-white">Biyofilm Formülasyonları Performans & Bariyer Testleri</h3>
+                        <p class="text-xs text-slate-400 mt-1">Nişasta/Pektin/DES matrisli filmler ile Kitosan/Nano-kurkumin (C04) sisteminin karşılaştırmalı deney verileri</p>
+                    </div>
+                    <span class="px-3 py-1.5 rounded-xl bg-freshGreen/15 border border-freshGreen/30 text-freshGreen text-xs font-bold">En İyi Seçim: S/P/DES/3A & C04</span>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="border-b border-slate-700 text-xs font-mono uppercase text-slate-400">
+                                <th class="py-3.5 px-4">Formülasyon Kodu</th>
+                                <th class="py-3.5 px-4">Su Buharı Geçirgenliği (WVTR)</th>
+                                <th class="py-3.5 px-4">Mekanik Esneklik (Kopma Uzaması)</th>
+                                <th class="py-3.5 px-4">pH / Amonyak Duyarlılığı ve Görsel Tepki</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800/80 text-slate-200">
+                            <tr class="bg-freshGreen/5 hover:bg-freshGreen/10 transition-colors">
+                                <td class="py-4 px-4 font-bold text-freshGreen">
+                                    S/P/DES/3A <span class="block text-[11px] font-normal text-slate-400">(%3 Antosiyanin)</span>
+                                </td>
+                                <td class="py-4 px-4 font-mono font-bold text-white">78,11 g/m²·gün <span class="block text-[11px] text-freshGreen font-sans">En iyi nem bariyeri</span></td>
+                                <td class="py-4 px-4">Optimum esneklik seviyesi</td>
+                                <td class="py-4 px-4 text-xs leading-relaxed">pH 10 seviyesinde parlak pembeden parlak yeşile net renk geçişi; amonyak buharında koyu yeşile keskin kayma.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/40 transition-colors">
+                                <td class="py-4 px-4 font-bold text-coldCyan">
+                                    S/P/DES/6A <span class="block text-[11px] font-normal text-slate-400">(%6 Antosiyanin)</span>
+                                </td>
+                                <td class="py-4 px-4 font-mono text-slate-300">Dengeli geçirgenlik</td>
+                                <td class="py-4 px-4">Orta düzey uzama</td>
+                                <td class="py-4 px-4 text-xs leading-relaxed">Dengeli renk değişimi ve orta seviye görsel görünürlük.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/40 transition-colors">
+                                <td class="py-4 px-4 font-bold text-warnAmber">
+                                    S/P/DES/9A <span class="block text-[11px] font-normal text-slate-400">(%9 Antosiyanin)</span>
+                                </td>
+                                <td class="py-4 px-4 font-mono text-slate-300">86,22 g/m²·gün</td>
+                                <td class="py-4 px-4 font-mono">%20,66 ± 3,19</td>
+                                <td class="py-4 px-4 text-xs leading-relaxed">Yüksek konsantrasyona bağlı koyu tonlar nedeniyle renk geçişlerinin görsel algılanabilirliği düşmektedir.</td>
+                            </tr>
+                            <tr class="bg-bioPurple/5 hover:bg-bioPurple/10 transition-colors">
+                                <td class="py-4 px-4 font-bold text-bioPurple">
+                                    C04 Formülasyonu <span class="block text-[11px] font-normal text-slate-400">(Kitosan + Nano-kurkumin)</span>
+                                </td>
+                                <td class="py-4 px-4 font-mono text-slate-300">Yüksek nem direnci</td>
+                                <td class="py-4 px-4 font-mono">0,12 g/g kitosan oranı</td>
+                                <td class="py-4 px-4 text-xs leading-relaxed">Siyah dut antosiyanini ile birleşerek antioksidan kapasite, mekanik mukavemet ve kolorimetrik duyarlılıkta sinerjik denge sağlar.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Görsel Galeri & Moleküler Animasyon Özeti (Yüklenen Görseller ve Video Mekanizmaları) -->
+            <div class="space-y-6">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xl font-bold text-white flex items-center gap-2.5">
+                        <i class="fas fa-images text-bioPink"></i>
+                        <span>Laboratuvar Bulguları, Biyofilm Prototipleri ve Moleküler Etki Mekanizması</span>
+                    </h3>
+                    <span class="text-xs font-mono text-slate-400">Görsel & Video Sentez Kartları</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Kart 1: Antosiyanin Ekstraktları -->
+                    <div class="glass-card rounded-3xl overflow-hidden flex flex-col">
+                        <div class="h-44 bg-gradient-to-br from-purple-900 via-pink-900 to-cyan-950 p-5 flex flex-col justify-between relative overflow-hidden">
+                            <svg class="w-full h-full opacity-90 animate-molecule" viewBox="0 0 260 120" fill="none">
+                                <!-- 3 Erlenmayer Laboratuvar Şişesi SVG -->
+                                <path d="M45 20 H65 V40 L82 95 C84 102 79 108 72 108 H38 C31 108 26 102 28 95 L45 40 Z" fill="rgba(168,85,247,0.45)" stroke="#d8b4fe" stroke-width="2"/>
+                                <path d="M120 20 H140 V40 L157 95 C159 102 154 108 147 108 H113 C106 108 101 102 103 95 L120 40 Z" fill="rgba(232,67,147,0.55)" stroke="#f9a8d4" stroke-width="2"/>
+                                <path d="M195 20 H215 V40 L232 95 C234 102 229 108 222 108 H188 C181 108 176 102 178 95 L195 40 Z" fill="rgba(81,214,232,0.45)" stroke="#a5f3fc" stroke-width="2"/>
+                                <text x="55" y="85" fill="#fff" font-size="8" text-anchor="middle" font-family="monospace">Mor Havuç</text>
+                                <text x="130" y="85" fill="#fff" font-size="8" text-anchor="middle" font-family="monospace">K. Lahana</text>
+                                <text x="205" y="85" fill="#fff" font-size="8" text-anchor="middle" font-family="monospace">Böğürtlen</text>
+                            </svg>
+                            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/50 text-[10px] font-mono text-bioPink">EKSTRAKSİYON</span>
+                        </div>
+                        <div class="p-5 space-y-2 flex-1">
+                            <h4 class="font-bold text-white text-base">Antosiyanin Ekstraktları Laboratuvarı</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Mor havuç, kırmızı lahana ve böğürtlen/siyah duttan 50–60°C'de saf su-etil alkol karışımı ile izole edilen biyoaktif pigment çözeltileri. Doğal biyo-indikatör bileşiklerinin saflaştırılması.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Kart 2: pH Gösterge Biyofilmleri -->
+                    <div class="glass-card rounded-3xl overflow-hidden flex flex-col">
+                        <div class="h-44 bg-gradient-to-br from-slate-900 via-fuchsia-950 to-emerald-950 p-5 flex items-center justify-center relative">
+                            <svg class="w-full h-full" viewBox="0 0 260 120" fill="none">
+                                <!-- Rulo ve 4 Renk Geçişli Biyofilm Şeridi -->
+                                <ellipse cx="45" cy="60" rx="18" ry="38" fill="rgba(232,67,147,0.4)" stroke="#f472b6" stroke-width="2"/>
+                                <rect x="45" y="22" width="45" height="76" fill="url(#filmGrad)" opacity="0.8"/>
+                                <rect x="98" y="25" width="32" height="70" rx="6" fill="#e84393" opacity="0.85"/>
+                                <rect x="136" y="25" width="32" height="70" rx="6" fill="#8e44ad" opacity="0.85"/>
+                                <rect x="174" y="25" width="32" height="70" rx="6" fill="#2980b9" opacity="0.85"/>
+                                <rect x="212" y="25" width="32" height="70" rx="6" fill="#27ae60" opacity="0.85"/>
+                                <defs>
+                                    <linearGradient id="filmGrad" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#e84393"/>
+                                        <stop offset="100%" stop-color="#57df9a"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/50 text-[10px] font-mono text-freshGreen">BİYOPOLİMER FİLM</span>
+                        </div>
+                        <div class="p-5 space-y-2 flex-1">
+                            <h4 class="font-bold text-white text-base">Akıllı Ambalaj pH Gösterge Filmleri</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Nişasta/pektin ve gliserin plastikleştirici ile dökülen esnek, biyobozunur filmler. Polimer zincirleri ile antosiyanin halkaları arasındaki hidrojen bağları sayesinde yapısal kararlılık sağlanır.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Kart 3: Paketli Gıda & Moleküler Tepkime Videosu Özeti -->
+                    <div class="glass-card rounded-3xl overflow-hidden flex flex-col">
+                        <div class="h-44 bg-gradient-to-br from-emerald-950 via-slate-900 to-rose-950 p-5 flex items-center justify-center relative">
+                            <svg class="w-full h-full" viewBox="0 0 260 120" fill="none">
+                                <!-- Moleküler Bükülme & Işık Kırılması Diyagramı -->
+                                <polygon points="55,45 75,33 95,45 95,68 75,80 55,68" stroke="#e84393" stroke-width="2.5" fill="rgba(232,67,147,0.2)"/>
+                                <path d="M105 56 H145" stroke="#51d6e8" stroke-width="2" stroke-dasharray="4 3"/>
+                                <polygon points="140,51 150,56 140,61" fill="#51d6e8"/>
+                                <text x="125" y="45" fill="#51d6e8" font-size="9" text-anchor="middle" font-family="monospace">+NH₃</text>
+                                <polygon points="165,45 185,33 205,45 205,68 185,80 165,68" stroke="#57df9a" stroke-width="2.5" fill="rgba(87,223,154,0.25)"/>
+                                <text x="75" y="100" fill="#f9a8d4" font-size="9" text-anchor="middle" font-family="monospace">pH 6.0 (Taze)</text>
+                                <text x="185" y="100" fill="#57df9a" font-size="9" text-anchor="middle" font-family="monospace">pH 8.0 (Bozulma)</text>
+                            </svg>
+                            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/50 text-[10px] font-mono text-coldCyan">VİDEO MEKANİZMASI</span>
+                        </div>
+                        <div class="p-5 space-y-2 flex-1">
+                            <h4 class="font-bold text-white text-base">Tepe Boşluğu Gazı & Işık Kırılması</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Tavuk göğsü ve salata ambalajlarında mikrobiyal faaliyetle yükselen bazik gazlar (amonyak) etikete nüfuz eder; antosiyanin halkaları bükülerek ışığı farklı kırar ve mor/pembe etiket yeşile döner.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- BÖLÜM 3 & 4: İZLENEBİLİRLİK, TSE STANDARTLARI VE BARKOD / RFID         -->
+        <!-- ===================================================================== -->
+        <section id="izlenebilirlik" class="space-y-10 scroll-mt-24">
+            <div class="border-b border-slate-800 pb-6">
+                <span class="text-xs font-mono uppercase tracking-widest text-coldCyan font-bold">BÖLÜM 03 & 04 // TEDARİK ZİNCİRİ YÖNETİMİ & OTOMATİK TANIMLAMA</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2">
+                    Gıda Tedarik Zincirinde İzlenebilirlik, TSE Standartları ve Barkod/RFID Sistemleri
+                </h2>
+                <p class="text-slate-300 mt-3 max-w-4xl leading-relaxed">
+                    Birincil üretimden (çiftlik/hasat) işleme, soğuk depolama, lojistik ve nihai tüketiciye kadar ürünlerin adım adım izlenmesi ve kontaminasyon durumlarında hızlı geri çağırma (<strong class="text-coldCyan">re-call</strong>) süreçlerinin yürütülmesi için entegre izlenebilirlik mimarisi gereklidir.
+                </p>
+            </div>
+
+            <!-- İç ve Dış İzlenebilirlik + TSE 3 Standart Grubu -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- İç & Dış İzlenebilirlik -->
+                <div class="lg:col-span-6 glass-card p-6 sm:p-8 rounded-3xl space-y-5">
+                    <h3 class="text-xl font-bold text-white">İzlenebilirlik Mimarisi ve Başarı Faktörleri</h3>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-2xl bg-slate-900/90 border border-coldCyan/30 space-y-2">
+                            <span class="text-xs font-mono text-coldCyan font-bold">01 // INTERNAL TRACEABILITY</span>
+                            <h4 class="font-bold text-white">İç İzlenebilirlik</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                İşletme içi proseslerin takibidir. Hammadde girişi, üretim planlaması, stok kontrolü, laboratuvar kalite testleri ve standart dışı ürünlerin ayrıştırılmasını kapsar.
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-900/90 border border-freshGreen/30 space-y-2">
+                            <span class="text-xs font-mono text-freshGreen font-bold">02 // EXTERNAL TRACEABILITY</span>
+                            <h4 class="font-bold text-white">Dış İzlenebilirlik</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Tedarik zinciri aktörleri (çiftçi, ambalaj üreticisi, katkı sağlayıcı, işleme tesisi, lojistik firmaları, toptancı ve perakendeci) arasındaki kesintisiz veri akışıdır.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 pt-2">
+                        <h4 class="text-sm font-bold text-white">Başarıyı Belirleyen 7 Temel Faktör:</h4>
+                        <div class="flex flex-wrap gap-2 text-xs">
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-300">1. Zincir yapısı & kurum sayısı</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-300">2. İşletmeler arası veri paylaşımı</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-300">3. Üretim ve SKT takibi</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-300">4. Tanımlama teknolojisi</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-300">5. Pazarlama noktası özellikleri</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-300">6. Kalite yönetim belgeleri</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-300">7. Yasal mevzuat uyumu</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TSE Standartları & Barkodun 4 Faydası -->
+                <div class="lg:col-span-6 glass-card p-6 sm:p-8 rounded-3xl space-y-6">
+                    <div class="space-y-3">
+                        <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                            <i class="fas fa-certificate text-warnAmber"></i>
+                            <span>TSE Gıda İzlenebilirliği ve Güvenliği Standart Çerçevesi</span>
+                        </h3>
+                        <div class="space-y-2.5 text-xs">
+                            <div class="p-3.5 rounded-xl bg-slate-900/90 border-l-4 border-l-warnAmber">
+                                <strong class="text-white block">1. Hijyen ve Altyapı Standartları</strong>
+                                <span class="text-slate-300">Gıda maddeleri imal eden, hazırlayan, depolayan ve satan tesislere yönelik zorunlu hijyen ve altyapı kuralları.</span>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-900/90 border-l-4 border-l-coldCyan">
+                                <strong class="text-white block">2. Analitik Ölçüm Standartları</strong>
+                                <span class="text-slate-300">Gıda ve gıda katkı maddelerinde bulunan bileşenlerin, kalıntıların ve kirleticilerin ölçülmesine yönelik laboratuvar standartları.</span>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-900/90 border-l-4 border-l-bioPink">
+                                <strong class="text-white block">3. Ambalaj Güvenliği ve Migrasyon Standartları</strong>
+                                <span class="text-slate-300">Gıdayla temas eden ambalaj, kap ve akıllı materyallere ilişkin kimyasal migrasyon ve toksisite güvenlik standartları.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Barkod Sistemlerinin 4 Temel Faydası -->
+                    <div class="pt-2 border-t border-slate-800">
+                        <h4 class="text-xs font-mono uppercase text-slate-400 mb-3">Otomatik Tanımlamanın 4 Temel Operasyonel Faydası</h4>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+                            <div class="p-3 rounded-xl bg-slate-900 border border-slate-800">
+                                <i class="fas fa-bullseye text-freshGreen text-base mb-1"></i>
+                                <strong class="block text-xs text-white">Doğruluk</strong>
+                                <span class="text-[10px] text-slate-400">İnsan hatasını sıfırlar</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-900 border border-slate-800">
+                                <i class="fas fa-bolt text-coldCyan text-base mb-1"></i>
+                                <strong class="block text-xs text-white">Hız</strong>
+                                <span class="text-[10px] text-slate-400">Anlık veri toplama</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-900 border border-slate-800">
+                                <i class="fas fa-coins text-warnAmber text-base mb-1"></i>
+                                <strong class="block text-xs text-white">Maliyet</strong>
+                                <span class="text-[10px] text-slate-400">Düşük işçilik gideri</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-900 border border-slate-800">
+                                <i class="fas fa-cubes text-bioPurple text-base mb-1"></i>
+                                <strong class="block text-xs text-white">Kullanışlılık</strong>
+                                <span class="text-[10px] text-slate-400">Hızlı stok & sipariş</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Etkileşimli / Filtrelenebilir 1D Barkod, 2D QR ve RFID Karşılaştırma Tablosu -->
+            <div class="glass-card p-6 sm:p-8 rounded-3xl space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-xl font-bold text-white">Otomatik Tanımlama Teknolojileri Teknik Karşılaştırması</h3>
+                        <p class="text-xs text-slate-400 mt-1">Teknoloji seçerek ilgili mimarinin kapasite, okuma mesafesi ve soğuk zincir kullanım alanlarını filtreleyin</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2" id="autoIdFilters">
+                        <button onclick="filterTechTable('all', this)" class="tech-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-coldCyan text-deepbg">Tümü</button>
+                        <button onclick="filterTechTable('1d', this)" class="tech-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:border-coldCyan">1D Barkod</button>
+                        <button onclick="filterTechTable('2d', this)" class="tech-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:border-coldCyan">2D QR Kod</button>
+                        <button onclick="filterTechTable('rfid', this)" class="tech-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:border-coldCyan">RFID Sistemleri</button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="border-b border-slate-700 text-xs font-mono uppercase text-slate-400">
+                                <th class="py-3.5 px-4">Teknoloji Kimliği</th>
+                                <th class="py-3.5 px-4">Yapısal Biçim & Mimari</th>
+                                <th class="py-3.5 px-4">Veri Kapasitesi</th>
+                                <th class="py-3.5 px-4">Okuma Mesafesi & Yöntem</th>
+                                <th class="py-3.5 px-4">Başlıca Uygulama Alanları</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800 text-slate-200">
+                            <tr data-tech="1d" class="tech-row hover:bg-slate-800/40 transition-colors">
+                                <td class="py-4 px-4 font-bold text-white"><i class="fas fa-barcode text-slate-400 mr-2"></i>1D Doğrusal Barkodlar</td>
+                                <td class="py-4 px-4">Paralel çizgi ve boşluklardan oluşan tek boyutlu veri dizilimi.</td>
+                                <td class="py-4 px-4 text-slate-400">Sınırlı kapasite (Yalnızca ürün veri numarası veya temel kod).</td>
+                                <td class="py-4 px-4">Temas veya yakın mesafeden optik çizgi tarayıcılar ile.</td>
+                                <td class="py-4 px-4">Perakende kasa işlemleri, temel stok kontrolü.</td>
+                            </tr>
+                            <tr data-tech="2d" class="tech-row hover:bg-slate-800/40 transition-colors">
+                                <td class="py-4 px-4 font-bold text-coldCyan"><i class="fas fa-qrcode text-coldCyan mr-2"></i>2D Barkodlar (QR Kodlar)</td>
+                                <td class="py-4 px-4">Kare/matris formunda iki boyutlu geometrik semboloji.</td>
+                                <td class="py-4 px-4 text-coldCyan font-semibold">Yüksek kapasite (Ürün no, metin, URL ve detaylı süreç verisi).</td>
+                                <td class="py-4 px-4">Optik 2D tarayıcılar ve akıllı telefon kameraları ile &gt;3 metre mesafeden.</td>
+                                <td class="py-4 px-4">Lojistik nakliye etiketleri, belge yönetimi, tüketiciye doğrudan bilgi aktarımı.</td>
+                            </tr>
+                            <tr data-tech="rfid" class="tech-row bg-bioPurple/5 hover:bg-bioPurple/10 transition-colors">
+                                <td class="py-4 px-4 font-bold text-bioPurple"><i class="fas fa-wifi text-bioPurple mr-2"></i>RFID (Radyo Frekanslı Tanımlama)</td>
+                                <td class="py-4 px-4">Mikroçip, anten, okuyucu (Reader) ve bulut yazılım mimarisi.</td>
+                                <td class="py-4 px-4 text-freshGreen font-bold">Çok yüksek (Benzersiz ürün kimliği, menşe, sıcaklık geçmişi, ticari veri).</td>
+                                <td class="py-4 px-4 font-semibold text-white">Doğrudan görüş hattı gerektirmeksizin uzaktan ve eşzamanlı toplu okuma.</td>
+                                <td class="py-4 px-4">Canlı hayvan izleme, soğuk zincir performans ölçümü, ambar/envanter optimizasyonu.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- BÖLÜM 5: SOĞUK ZİNCİR LOJİSTİĞİNDE IoT VE YAPAY ZEKA (LSGR & LPCMCI)   -->
+        <!-- ===================================================================== -->
+        <section id="yapay-zeka" class="space-y-10 scroll-mt-24">
+            <div class="border-b border-slate-800 pb-6">
+                <span class="text-xs font-mono uppercase tracking-widest text-bioPurple font-bold">BÖLÜM 05 // ENDÜSTRİYEL IoT & AÇIKLANABİLİR YAPAY ZEKA (XAI)</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2">
+                    Soğuk Zincir Lojistiğinde IoT Sensör Ağları ve Yapay Zeka Tabanlı Sıcaklık Kırılımı Tahmini
+                </h2>
+                <p class="text-slate-300 mt-3 max-w-4xl leading-relaxed">
+                    Taze meyve ve sebze (elma vb.) soğuk hava depolarında ürün emniyetini sağlamak üzere <strong class="text-coldCyan">6 temel IoT çevre parametresi</strong> kesintisiz izlenir ve derin öğrenme modelleriyle olası sıcaklık kırılımları (<strong class="text-bioPurple">Temperature Breakpoint Prediction - TBP</strong>) önceden kestirilir.
+                </p>
+            </div>
+
+            <!-- 6 IoT Parametresi -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+                <div class="glass-card p-4 rounded-2xl text-center">
+                    <i class="fas fa-temperature-low text-coldCyan text-xl mb-2"></i>
+                    <strong class="block text-xs text-white">Sıcaklık</strong>
+                    <span class="text-[11px] text-slate-400 font-mono">Temperature (°C)</span>
+                </div>
+                <div class="glass-card p-4 rounded-2xl text-center">
+                    <i class="fas fa-tint text-blue-400 text-xl mb-2"></i>
+                    <strong class="block text-xs text-white">Bağıl Nem</strong>
+                    <span class="text-[11px] text-slate-400 font-mono">Humidity (%)</span>
+                </div>
+                <div class="glass-card p-4 rounded-2xl text-center">
+                    <i class="fas fa-cloud text-freshGreen text-xl mb-2"></i>
+                    <strong class="block text-xs text-white">Karbondioksit</strong>
+                    <span class="text-[11px] text-slate-400 font-mono">CO₂ Seviyesi (ppm)</span>
+                </div>
+                <div class="glass-card p-4 rounded-2xl text-center">
+                    <i class="fas fa-sun text-warnAmber text-xl mb-2"></i>
+                    <strong class="block text-xs text-white">Ortam Işığı</strong>
+                    <span class="text-[11px] text-slate-400 font-mono">Ambient Light</span>
+                </div>
+                <div class="glass-card p-4 rounded-2xl text-center">
+                    <i class="fas fa-door-open text-bioPink text-xl mb-2"></i>
+                    <strong class="block text-xs text-white">Kapı Durumu</strong>
+                    <span class="text-[11px] text-slate-400 font-mono">Door State (0/1)</span>
+                </div>
+                <div class="glass-card p-4 rounded-2xl text-center">
+                    <i class="fas fa-fan text-bioPurple text-xl mb-2"></i>
+                    <strong class="block text-xs text-white">Kompresör</strong>
+                    <span class="text-[11px] text-slate-400 font-mono">Compressor Status</span>
+                </div>
+            </div>
+
+            <!-- Model Performansları & XAI/LPCMCI Nedensellik Analizi -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Sol: Makine Öğrenmesi & LSGR Hibrit Mimarisi -->
+                <div class="lg:col-span-7 glass-card p-6 sm:p-8 rounded-3xl space-y-6">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xl font-bold text-white">Makine Öğrenmesi & Derin Öğrenme Performansı</h3>
+                        <span class="px-3 py-1 rounded-full text-xs font-mono bg-coldCyan/15 text-coldCyan">ODS & EDS Veri Setleri</span>
+                    </div>
+
+                    <!-- Görsel Performans Çubukları -->
+                    <div class="space-y-3.5 text-xs">
+                        <div>
+                            <div class="flex justify-between font-mono mb-1">
+                                <span class="text-white font-bold">Persistence Temel Modeli (ODS)</span>
+                                <span class="text-coldCyan">R² = 0,9962 | MAE = 0,1950 | MSE = 0,4974</span>
+                            </div>
+                            <div class="sim-bar"><span style="width: 99.6%; background: #51d6e8;"></span></div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between font-mono mb-1">
+                                <span class="text-white font-bold">AR(2) Otoregresif Model (ODS)</span>
+                                <span class="text-coldCyan">R² = 0,9961 | MAE = 0,2019 | MSE = 0,5024</span>
+                            </div>
+                            <div class="sim-bar"><span style="width: 99.6%; background: #38bdf8;"></span></div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between font-mono mb-1">
+                                <span class="text-white font-bold">Recent Mean Temel Modeli (ODS)</span>
+                                <span class="text-slate-300">R² = 0,9935 | MAE = 0,2828 | MSE = 0,8427</span>
+                            </div>
+                            <div class="sim-bar"><span style="width: 99.3%; background: #818cf8;"></span></div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between font-mono mb-1">
+                                <span class="text-freshGreen font-bold">ELM (Extreme Learning Machine - ML Lideri)</span>
+                                <span class="text-freshGreen">R² = 0,9835 | MAE = 0,0709 | MSE = 0,0299</span>
+                            </div>
+                            <div class="sim-bar"><span style="width: 98.3%; background: #57df9a;"></span></div>
+                        </div>
+                    </div>
+
+                    <!-- Hibrit LSGR (LSTM-GRU) Vurgu Kutusu -->
+                    <div class="p-5 rounded-2xl bg-gradient-to-r from-indigo-950/70 to-cyan-950/50 border border-coldCyan/40 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <strong class="text-base text-white flex items-center gap-2">
+                                <i class="fas fa-brain text-coldCyan"></i>
+                                <span>Hibrit LSGR (LSTM-GRU) Mimarisi</span>
+                            </strong>
+                            <span class="px-2.5 py-0.5 rounded bg-freshGreen/20 text-freshGreen font-mono text-xs font-bold">~0,9 °C Sapma</span>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            LSTM’in uzun dönemli bağımlılıkları hafızada tutma yeteneği ile GRU’nun düşük işlem karmaşıklığını birleştiren <strong>LSGR</strong> mimarisi; Güney Afrika elma soğuk hava depolarından alınan genişletilmiş IoT verileri (EDS) üzerinde yinelemeli modeller (tGRU, sLSTM, bGRU, bLSTM) arasında en yüksek doğruluğu sağlamış ve <strong>günlük en az hatalı alarm</strong> üreten model olmuştur (sLSTM sapması ~0,6 °C seviyesindedir).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Sağ: Açıklanabilir Yapay Zeka (XAI) & LPCMCI Nedensellik Analizi -->
+                <div class="lg:col-span-5 glass-card p-6 sm:p-8 rounded-3xl flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                            <i class="fas fa-project-diagram text-bioPurple"></i>
+                            <span>XAI (SHAP) ve LPCMCI Nedensellik Analizi</span>
+                        </h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Derin öğrenme kararlarını şeffaflaştırmak için <code class="text-bioPink font-mono">shap.GradientExplainer</code> (SHAP değerleri) ve zamansal nedensellik için <strong>LPCMCI</strong> algoritması uygulanmıştır.
+                        </p>
+
+                        <div class="grid grid-cols-2 gap-3 text-xs">
+                            <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+                                <span class="text-slate-400 font-mono block">MAKS. GECİKME (τ_max)</span>
+                                <strong class="text-white text-base font-mono">τ_max = 2</strong>
+                                <span class="text-[11px] text-slate-400 block">1–3 adım aralığında optimize</span>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+                                <span class="text-slate-400 font-mono block">ANLAMLILIK EŞİĞİ (α)</span>
+                                <strong class="text-white text-base font-mono">α = 0,05 / 0,1</strong>
+                                <span class="text-[11px] text-slate-400 block">İstatistiksel doğrulama</span>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 col-span-2">
+                                <span class="text-slate-400 font-mono block">KAYAR PENCERELER & GÜRÜLTÜ ENJEKSİYONU</span>
+                                <strong class="text-coldCyan font-mono">10, 50 ve 100 Adım (10 Saat / 2 Gün / 4 Gün)</strong>
+                                <span class="text-[11px] text-slate-300 block mt-1">Durağan serilerdeki sonsuz (∞) matris kararsızlıklarını gidermek için analiz öncesi gürültü enjeksiyonu uygulanmıştır.</span>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-bioPurple/10 border border-bioPurple/35 text-xs space-y-1.5">
+                            <strong class="text-bioPurple block">Kritik Bulgular:</strong>
+                            <p class="text-slate-200">
+                                Gizli karıştırıcı değişkenleri (<em>latent confounders</em>) yakalayabilen LPCMCI ve SHAP analizlerine göre, sıcaklık kırılımlarını tetikleyen en baskın iki parametre <strong>gecikmeli sıcaklık (temperature lag)</strong> ve <strong>nem (humidity)</strong> olarak saptanmıştır.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- BM SKA-2 Rozeti -->
+                    <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500 text-deepbg font-black flex items-center justify-center text-sm shrink-0">SKA-2</div>
+                        <div class="text-xs">
+                            <strong class="text-warnAmber block">BM Sürdürülebilir Kalkınma Amacı 2: Açlığa Son</strong>
+                            <span class="text-slate-300">Proaktif sıcaklık tahmini ile gıda güvenliği ve gıda israfının önlenmesi.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- ETKİLEŞİMLİ ZİHİN HARİTASI (NOTEBOOKLM MIND MAP AĞAÇ GÖRSELLEŞTİRMESİ) -->
+        <!-- ===================================================================== -->
+        <section id="zihin-haritasi" class="glass-card p-6 sm:p-10 rounded-3xl border border-warnAmber/30 scroll-mt-24 space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-6">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-warnAmber font-bold">ETKİLEŞİMLİ KAVRAM HARİTASI // NOTEBOOKLM MIND MAP</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">
+                        Akıllı Ambalaj, İzlenebilirlik ve Soğuk Zincir Teknolojileri Zihin Haritası
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                        Ana dallara tıklayarak alt düğümleri açıp kapatabilir (expand/collapse), tüm teknik raporun kavramsal hiyerarşisini etkileşimli olarak keşfedebilirsiniz.
+                    </p>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="toggleAllMindMap(true)" class="px-4 py-2 rounded-xl bg-warnAmber/20 border border-warnAmber/40 text-warnAmber text-xs font-bold hover:bg-warnAmber hover:text-deepbg transition-all">Tümünü Genişlet</button>
+                    <button onclick="toggleAllMindMap(false)" class="px-4 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 text-xs font-bold hover:border-slate-500 transition-all">Tümünü Daralt</button>
+                </div>
+            </div>
+
+            <!-- Kök Düğüm -->
+            <div class="flex flex-col items-center">
+                <div class="px-6 py-4 rounded-2xl bg-gradient-to-r from-bioPink via-bioPurple to-coldCyan text-deepbg font-black text-sm sm:text-base text-center shadow-xl">
+                    AKILLI AMBALAJ, İZLENEBİLİRLİK VE SOĞUK ZİNCİR TEKNOLOJİLERİ
+                </div>
+                <div class="w-0.5 h-6 bg-slate-700"></div>
+            </div>
+
+            <!-- 4 Ana Dal Izgarası -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="mindMapContainer">
+                <!-- Dal 1 -->
+                <div class="rounded-2xl bg-slate-900/90 border border-bioPink/40 overflow-hidden">
+                    <button onclick="toggleMindNode(this)" class="w-full p-4 bg-bioPink/15 hover:bg-bioPink/25 flex items-center justify-between text-left transition-colors">
+                        <span class="font-extrabold text-sm sm:text-base text-bioPink flex items-center gap-2">
+                            <i class="fas fa-flask"></i> 1. Akıllı Ambalaj ve İndikatör Sistemleri
+                        </span>
+                        <i class="fas fa-chevron-down text-bioPink transition-transform duration-300 rotate-180"></i>
+                    </button>
+                    <div class="mindmap-content p-4 space-y-3 text-xs">
+                        <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+                            <strong class="text-white block mb-1">Temel Amaçlar ve Riskler</strong>
+                            <ul class="list-disc list-inside text-slate-300 space-y-1">
+                                <li>Gıda güvenliği ve israfın önlenmesi</li>
+                                <li>Sentetik boyaların toksik sızma (leaching) tehlikesi</li>
+                                <li>Biyobozunur doğal göstergelerin geliştirilmesi</li>
+                            </ul>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+                            <strong class="text-white block mb-1">Doğal Renklendirici Kaynakları & Antosiyanin Kimyası</strong>
+                            <ul class="list-disc list-inside text-slate-300 space-y-1">
+                                <li>Kırmızı lahana, siyah havuç (ferulik asit ile asillenmiş), siyah dut, kırmızı pancar</li>
+                                <li>Zerdeçal (nano-kurkumin), siyah fasulye kabuğu, Arnebia euchroma</li>
+                                <li>Siyanidin 3-glikozit yapısı ve yüksek antioksidan kapasite</li>
+                            </ul>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+                            <strong class="text-white block mb-1">Biyo-Polimer Matrisler & Film Formülasyonları</strong>
+                            <ul class="list-disc list-inside text-slate-300 space-y-1">
+                                <li>Nişasta/Pektin/DES, Kitosan/Jelatin, κ-Karragenan/CMC, Konjak/Zein</li>
+                                <li>S/P/DES/3A (%3): WVTR 78,11 g/m²·gün, pembeden yeşile net geçiş</li>
+                                <li>S/P/DES/9A (%9): WVTR 86,22 g/m²·gün, %20,66 esneklik, koyu ton</li>
+                                <li>C04 (0,12 g/g nano-kurkumin) ve FTIR hidrojen bağı doğrulaması</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dal 2 -->
+                <div class="rounded-2xl bg-slate-900/90 border border-coldCyan/40 overflow-hidden">
+                    <button onclick="toggleMindNode(this)" class="w-full p-4 bg-coldCyan/15 hover:bg-coldCyan/25 flex items-center justify-between text-left transition-colors">
+                        <span class="font-extrabold text-sm sm:text-base text-coldCyan flex items-center gap-2">
+                            <i class="fas fa-route"></i> 2. Gıda Tedarik Zincirinde İzlenebilirlik
+                        </span>
+                        <i class="fas fa-chevron-down text-coldCyan transition-transform duration-300 rotate-180"></i>
+                    </button>
+                    <div class="mindmap-content p-4 space-y-3 text-xs">
+                        <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+                            <strong class="text-white block mb-1">İzlenebilirlik İşlevleri</strong>
+                            <ul class="list-disc list-inside text-slate-300 space-y-1">
+                                <li>İnsan sağlığını koruma ve gıda kaynaklı hastalıkları önleme</li>
+                                <li>Kontaminasyon kaynağı tespiti ve etkili geri çağrı (re-call)</li>
+                                <li>Ürün orijini şeffaflığı ve lojistik/stok optimizasyonu</li>
+                            </ul>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+                            <strong class="text-white block mb-1">İzlenebilirlik Boyutları</strong>
+                            <ul class="list-disc list-inside text-slate-300 space-y-1">
+                                <li><strong>İç İzlenebilirlik:</strong> Hammadde girişi, üretim, kalite testleri ve ayrıştırma</li>
+                                <li><strong>Dış İzlenebilirlik:</strong> Çiftçi, ambalajcı, lojistik ve perakendeci veri akışı</li>
+                            </ul>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+                            <strong class="text-white block mb-1">Etkileyen Faktörler ve TSE Standartları</strong>
+                            <ul class="list-disc list-inside text-slate-300 space-y-1">
+                                <li>Zincir kurum sayısı, veri paylaşımı, üretim/SKT ve mevzuat uyumu</li>
+                                <li>TSE Hijyen & Altyapı, Analitik Ölçüm ve Ambalaj Migrasyon standartları</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dal 3 -->
+                <div class="rounded-2xl bg-slate-900/90 border border-freshGreen/40 overflow-hidden">
+                    <button onclick="toggleMindNode(this)" class="w-full p-4 bg-freshGreen/15 hover:bg-freshGreen/25 flex items-center justify-between text-left transition-colors">
+                        <span class="font-extrabold text-sm sm:text-base text-freshGreen flex items-center gap-2">
+                            <i class="fas fa-qrcode"></i> 3. Otomatik Tanımlama Teknolojileri
+                        </span>
+                        <i class="fas fa-chevron-down text-freshGreen transition-transform duration-300 rotate-180"></i>
+                    </button>
+                    <div class="mindmap-content p-4 space-y-3 text-xs">
+                        <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+                            <strong class="text-white block mb-1">1D Doğrusal Barkodlar & 2D QR Kodlar</strong>
+                            <ul class="list-disc list-inside text-slate-300 space-y-1">
+                                <li>1D: Çizgi-boşluk dizilimi, düşük maliyet, yakın optik tarama</li>
+                                <li>2D QR: Matris semboloji, yüksek veri yoğunluğu, &gt;3m uzaktan mobil okuma</li>
+                            </ul>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+                            <strong class="text-white block mb-1">RFID (Radyo Frekanslı Tanımlama)</strong>
+                            <ul class="list-disc list-inside text-slate-300 space-y-1">
+                                <li>Mikroçip, anten, okuyucu ve bulut depolama mimarisi</li>
+                                <li>Görüş hattı gerektirmeden eşzamanlı toplu okuma ve dinamik güncelleme</li>
+                                <li>Canlı hayvan izleme, soğuk zincir ölçümü ve ambar kontrolü</li>
+                            </ul>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+                            <strong class="text-white block mb-1">Temel Operasyonel Kazanımlar</strong>
+                            <ul class="list-disc list-inside text-slate-300 space-y-1">
+                                <li>Doğruluk, Hız, Maliyet Düşüşü ve Stok Kullanışlılığı</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dal 4 -->
+                <div class="rounded-2xl bg-slate-900/90 border border-bioPurple/40 overflow-hidden">
+                    <button onclick="toggleMindNode(this)" class="w-full p-4 bg-bioPurple/15 hover:bg-bioPurple/25 flex items-center justify-between text-left transition-colors">
+                        <span class="font-extrabold text-sm sm:text-base text-bioPurple flex items-center gap-2">
+                            <i class="fas fa-microchip"></i> 4. Yapay Zeka ve Soğuk Zincir Tahminleme
+                        </span>
+                        <i class="fas fa-chevron-down text-bioPurple transition-transform duration-300 rotate-180"></i>
+                    </button>
+                    <div class="mindmap-content p-4 space-y-3 text-xs">
+                        <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+                            <strong class="text-white block mb-1">IoT Sensör Parametreleri</strong>
+                            <ul class="list-disc list-inside text-slate-300 space-y-1">
+                                <li>Sıcaklık, Nem, CO₂, Ortam Işığı, Kapı Durumu, Kompresör Durumu</li>
+                            </ul>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+                            <strong class="text-white block mb-1">Makine ve Derin Öğrenme Modelleri</strong>
+                            <ul class="list-disc list-inside text-slate-300 space-y-1">
+                                <li>ELM (R²=0,9835), Persistence (R²=0,9962), AR(2) (R²=0,9961)</li>
+                                <li>Hibrit LSGR (LSTM-GRU): Güney Afrika elma depolarında ~0,9°C sapma</li>
+                            </ul>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+                            <strong class="text-white block mb-1">Açıklanabilir Yapay Zeka (XAI) & Sürdürülebilirlik</strong>
+                            <ul class="list-disc list-inside text-slate-300 space-y-1">
+                                <li>SHAP değerleri ve LPCMCI nedensellik (τ_max=2, α=0,05/0,1, gürültü enjeksiyonu)</li>
+                                <li>Baskın sürücüler: Gecikmeli sıcaklık & nem | BM SKA-2: Açlığa Son</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- CANLI SOĞUK ZİNCİR OPERASYON SİMÜLASYONU (FRESH GUARD - OYNANABİLİR)  -->
+        <!-- ===================================================================== -->
+        <section id="fresh-guard" class="glass-card p-6 sm:p-8 rounded-3xl border-2 border-coldCyan/45 cyan-glow scroll-mt-24 space-y-6">
+            <!-- Üst Başlık ve Kontrol Butonları -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-coldCyan to-freshGreen text-deepbg font-black text-xl flex items-center justify-center shadow-lg">
+                        FG
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h2 class="text-xl sm:text-2xl font-black tracking-wide text-white">FRESH GUARD</h2>
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-coldCyan/20 text-coldCyan border border-coldCyan/40">CANLI IoT & AI SİMÜLASYONU</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300">3 soğuk depoyu yönet, RFID taramalarını gerçekleştir, LPCMCI risk uyarılarına müdahale et ve 90 saniyede 12 sevkiyatı tamamla.</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                    <button id="fgStartBtn" onclick="fgStartSim()" class="px-4 py-2.5 rounded-xl bg-freshGreen hover:bg-emerald-400 text-deepbg font-extrabold text-xs sm:text-sm transition-all shadow-md">▶ Operasyonu Başlat</button>
+                    <button onclick="fgPauseSim()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold text-xs sm:text-sm transition-all">Ⅱ Duraklat</button>
+                    <button onclick="fgResetSim()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold text-xs sm:text-sm transition-all">↻ Sıfırla</button>
+                </div>
+            </div>
+
+            <!-- 5 Üst Metrik Kartı -->
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                <div class="p-4 rounded-2xl bg-[#0a1724] border border-slate-800">
+                    <span class="text-[11px] font-mono uppercase text-slate-400">Operasyon Süresi</span>
+                    <div id="fgTime" class="text-2xl font-black font-mono text-white mt-1">00:00</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-[#0a1724] border border-slate-800">
+                    <span class="text-[11px] font-mono uppercase text-slate-400">Gıda Güvenliği</span>
+                    <div id="fgSafety" class="text-2xl font-black font-mono text-freshGreen mt-1">100%</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-[#0a1724] border border-slate-800">
+                    <span class="text-[11px] font-mono uppercase text-slate-400">Operasyon Bütçesi</span>
+                    <div id="fgBudget" class="text-2xl font-black font-mono text-white mt-1">₺12.500</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-[#0a1724] border border-slate-800">
+                    <span class="text-[11px] font-mono uppercase text-slate-400">Soğutma Enerjisi</span>
+                    <div id="fgEnergy" class="text-2xl font-black font-mono text-coldCyan mt-1">100%</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-[#0a1724] border border-slate-800 col-span-2 sm:col-span-1">
+                    <span class="text-[11px] font-mono uppercase text-slate-400">Güvenli Teslimat</span>
+                    <div id="fgDelivery" class="text-2xl font-black font-mono text-warnAmber mt-1">0 / 12</div>
+                </div>
+            </div>
+
+            <!-- Ana Simülasyon Gövdesi -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Sol: Soğuk Depo Odaları ve QR/RFID Parti Envanteri -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- 3 Soğuk Depo -->
+                    <div class="p-5 rounded-2xl bg-[#0a1724] border border-slate-800 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm font-extrabold text-white flex items-center gap-2">
+                                <i class="fas fa-snowflake text-coldCyan"></i> Soğuk Depo Kontrolü
+                            </h3>
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-coldCyan/15 text-coldCyan">CANLI IoT SENSÖRLERİ</span>
+                        </div>
+                        <div id="fgZones" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+                    </div>
+
+                    <!-- Ürün / Parti Takibi Tablosu -->
+                    <div class="p-5 rounded-2xl bg-[#0a1724] border border-slate-800 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm font-extrabold text-white flex items-center gap-2">
+                                <i class="fas fa-boxes text-bioPink"></i> Ürün / Parti Takibi & pH Etiket Durumu
+                            </h3>
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-bioPink/15 text-bioPink">QR · RFID · pH İNDİKATÖR</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr class="border-b border-slate-800 text-slate-400 font-mono">
+                                        <th class="py-2.5 px-2">Parti</th>
+                                        <th class="py-2.5 px-2">Ürün</th>
+                                        <th class="py-2.5 px-2">Konum</th>
+                                        <th class="py-2.5 px-2">pH Etiket / Tazelik</th>
+                                        <th class="py-2.5 px-2 text-right">İşlem</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="fgInventory" class="divide-y divide-slate-800/70"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sağ: AI Risk Tahmini, Operatör Müdahale Butonları ve Event Log -->
+                <div class="lg:col-span-5 space-y-5">
+                    <!-- AI Risk Tahmini -->
+                    <div class="p-5 rounded-2xl bg-[#0a1724] border border-slate-800 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm font-extrabold text-white flex items-center gap-2">
+                                <i class="fas fa-brain text-bioPurple"></i> AI Risk Tahmini (LSGR / LPCMCI)
+                            </h3>
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-bioPurple/15 text-bioPurple">PREDICTIVE XAI</span>
+                        </div>
+
+                        <div id="fgAiAlert" class="p-3.5 rounded-xl bg-slate-900 border-l-4 border-l-coldCyan text-xs text-slate-200 leading-relaxed">
+                            Operasyon başlatıldığında IoT sensörleri (sıcaklık gecikmesi ve nem) analiz edilecek.
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2.5 text-xs">
+                            <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+                                <span class="text-slate-400 text-[11px] block">Ortam Sıcaklığı</span>
+                                <strong id="fgAvgTemp" class="text-base font-mono text-white">2.9°C</strong>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+                                <span class="text-slate-400 text-[11px] block">Ortalama Nem</span>
+                                <strong id="fgAvgHum" class="text-base font-mono text-white">77%</strong>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+                                <span class="text-slate-400 text-[11px] block">CO₂ Seviyesi</span>
+                                <strong id="fgCo2" class="text-base font-mono text-coldCyan">620 ppm</strong>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+                                <span class="text-slate-400 text-[11px] block">Kapı Sensörü</span>
+                                <strong id="fgDoor" class="text-base font-mono text-freshGreen">Kapalı</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Operatör Müdahale Butonları -->
+                    <div class="p-5 rounded-2xl bg-[#0a1724] border border-slate-800 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm font-extrabold text-white"><i class="fas fa-tools text-warnAmber mr-1.5"></i> Operatör Müdahale Merkezi</h3>
+                            <span class="text-[10px] font-mono text-slate-400">AKTİF KONTROL</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 text-xs">
+                            <button onclick="fgScanAll()" class="p-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-coldCyan text-left transition-all">
+                                <strong class="block text-white">📡 RFID Toplu Tarama</strong>
+                                <span class="text-[10px] text-slate-400">Stok doğrula · +2 Güvenlik</span>
+                            </button>
+                            <button onclick="fgCloseDoors()" class="p-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-coldCyan text-left transition-all">
+                                <strong class="block text-white">🚪 Kapıları Kapat</strong>
+                                <span class="text-[10px] text-slate-400">Sıcak hava girişini kes</span>
+                            </button>
+                            <button onclick="fgEmergencyCooling()" class="p-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-coldCyan text-left transition-all">
+                                <strong class="block text-coldCyan">❄️ Acil Soğutma</strong>
+                                <span class="text-[10px] text-slate-400">-20% Enerji · -₺600</span>
+                            </button>
+                            <button onclick="fgRepair()" class="p-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-warnAmber text-left transition-all">
+                                <strong class="block text-warnAmber">🔧 Teknik Bakım</strong>
+                                <span class="text-[10px] text-slate-400">Kompresör onar · -₺900</span>
+                            </button>
+                            <button onclick="fgShip()" class="col-span-2 p-3 rounded-xl bg-gradient-to-r from-emerald-600/30 to-cyan-600/30 hover:from-emerald-600/50 hover:to-cyan-600/50 border border-freshGreen/50 text-center transition-all">
+                                <strong class="block text-freshGreen text-sm">🚚 Güvenli Sevkiyat Gönder (+3 Teslimat · +₺1.050)</strong>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Operasyon Kayıtları -->
+                    <div class="p-5 rounded-2xl bg-[#0a1724] border border-slate-800 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xs font-extrabold text-white uppercase tracking-wider">📋 Operasyon Kayıtları (Event Log)</h3>
+                            <span class="text-[10px] font-mono text-slate-400">GERÇEK ZAMANLI</span>
+                        </div>
+                        <div id="fgLog" class="h-36 overflow-y-auto space-y-1.5 pr-1 text-xs"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Simülasyon Sonuç Modalı (Inline Overlay) -->
+            <div id="fgResultBanner" class="hidden p-6 rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border-2 border-freshGreen shadow-2xl space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-mono text-freshGreen font-bold">90 SANİYE OPERASYON RAPORU</span>
+                        <h3 id="fgResultTitle" class="text-2xl font-black text-white mt-1">Operasyon Tamamlandı!</h3>
+                        <p id="fgResultText" class="text-sm text-slate-300 mt-1"></p>
+                    </div>
+                    <button onclick="fgResetSim()" class="px-6 py-3 rounded-xl bg-freshGreen text-deepbg font-extrabold text-sm hover:bg-emerald-400 transition-all shrink-0">
+                        ↻ Yeniden Simüle Et
+                    </button>
+                </div>
+                <div id="fgResultStats" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- BÖLÜM 6 & TÜBİTAK DENEY PROTOKOLÜ (ADIM ADIM UYGULAMA REHBERİ)        -->
+        <!-- ===================================================================== -->
+        <section id="tubitak-protokol" class="space-y-10 scroll-mt-24">
+            <div class="border-b border-slate-800 pb-6">
+                <span class="text-xs font-mono uppercase tracking-widest text-freshGreen font-bold">BÖLÜM 06 // TÜBİTAK DENEY PROTOKOLÜ & GENEL DEĞERLENDİRME</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2">
+                    Laboratuvar Üretim Protokolü ve Bütüncül Sonuç Değerlendirmesi
+                </h2>
+                <p class="text-slate-300 mt-3 max-w-4xl leading-relaxed">
+                    Son kullanma tarihi (SKT) geçmediği halde soğuk zincir kırılması nedeniyle bozulan et, tavuk ve süt ürünlerinden kaynaklanan zehirlenmeleri önlemek amacıyla geliştirilen <strong>4 Aşamalı Laboratuvar Deney Protokolü</strong>.
+                </p>
+            </div>
+
+            <!-- 4 Aşamalı Deney Süreci Kartları -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="glass-card p-6 rounded-3xl space-y-3 border-t-4 border-t-bioPink">
+                    <span class="text-xs font-mono font-bold text-bioPink">AŞAMA 01</span>
+                    <h3 class="text-lg font-bold text-white">Antosiyanin Ekstraksiyonu</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Doğranmış kırmızı lahana yaprakları veya mor havuç, saf su ve etil alkol karışımı içinde <strong>50–60°C</strong> sıcaklıkta bekletilerek yüksek saflıkta mor pigment özütü süzülür.
+                    </p>
+                </div>
+
+                <div class="glass-card p-6 rounded-3xl space-y-3 border-t-4 border-t-bioPurple">
+                    <span class="text-xs font-mono font-bold text-bioPurple">AŞAMA 02</span>
+                    <h3 class="text-lg font-bold text-white">Akıllı Biyofilm Üretimi</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Saf su, mısır/patates nişastası ve esneklik için gliserin karıştırılarak jelleştirilir. Soğumaya yakın antosiyanin özütü eklenip petri kaplarında kurutularak esnek mor film elde edilir.
+                    </p>
+                </div>
+
+                <div class="glass-card p-6 rounded-3xl space-y-3 border-t-4 border-t-coldCyan">
+                    <span class="text-xs font-mono font-bold text-coldCyan">AŞAMA 03</span>
+                    <h3 class="text-lg font-bold text-white">pH 2–12 Renk Kalibrasyonu</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Üretilen etiketler pH 2'den 12'ye kadar ayarlanmış tampon çözeltilere maruz bırakılır; sabit ışık altında fotoğraflanarak <strong>Color Grab / RGB Detector</strong> ile sayısal RGB skalası çıkarılır.
+                    </p>
+                </div>
+
+                <div class="glass-card p-6 rounded-3xl space-y-3 border-t-4 border-t-freshGreen">
+                    <span class="text-xs font-mono font-bold text-freshGreen">AŞAMA 04</span>
+                    <h3 class="text-lg font-bold text-white">Kontrol (+4°C) vs Deney (22°C)</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Tavuk göğsü örneklerinin kapak iç kısmına gıdaya temas etmeyecek şekilde etiket yapıştırılır. Her 6 saatte bir RGB değişimi ve dijital pH metre ölçümü eşleştirilerek doğrulanır.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Genel Sonuç & Değerlendirme Özeti -->
+            <div class="glass-card p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-[#0d1c2b] via-[#112538] to-[#0d1c2b] border border-freshGreen/30">
+                <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+                    <i class="fas fa-check-double text-freshGreen"></i>
+                    <span>Sonuç ve Bütüncül Güvenlik Mimarisi Değerlendirmesi</span>
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs sm:text-sm text-slate-300">
+                    <div class="space-y-1.5">
+                        <strong class="text-bioPink block">1. Malzeme Seviyesinde İzleme</strong>
+                        <p>Biyobozunur S/P/DES/3A ve C04 formülasyonları, toksik sızma riski olmadan amonyak buharı ve pH değişimlerini görsel renk kaymasıyla tüketiciye bildirir.</p>
+                    </div>
+                    <div class="space-y-1.5">
+                        <strong class="text-coldCyan block">2. Tedarik Zinciri Tanımlama</strong>
+                        <p>1D/2D barkodlar ve RFID sistemleri, tarladan sofraya iç ve dış izlenebilirliği bütünleştirerek kontaminasyon anında hızlı geri çağırma olanağı tanır.</p>
+                    </div>
+                    <div class="space-y-1.5">
+                        <strong class="text-freshGreen block">3. Lojistik Seviyesinde Tahminleme</strong>
+                        <p>IoT sensör ağları ile desteklenen hibrit LSGR derin öğrenme modelleri ve LPCMCI nedensellik analizleri sıcaklık kırılımlarını önceden engelleyerek gıda firesini en aza indirir.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ALT BİLGİ (FOOTER) -->
+    <footer class="border-t border-slate-800/80 bg-[#050c14] py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-lg bg-gradient-to-tr from-bioPink to-coldCyan text-deepbg font-black flex items-center justify-center">B</span>
+                <span class="font-bold text-slate-200">AKILLI AMBALAJ TEKNOLOJİLERİ & İZLENEBİLİRLİK TEKNİK RAPOR PORTALI</span>
+            </div>
+            <p class="text-center sm:text-right">
+                Biyobozunur pH İndikatörleri · RFID/QR İzlenebilirlik · LSGR & LPCMCI Soğuk Zincir Yapay Zeka Analizi
+            </p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT ETKİLEŞİM VE SİMÜLASYON MOTORU                             -->
+    <!-- ===================================================================== -->
+    <script>
+        // -------------------------------------------------------------------------
+        // 1. MOBİL MENÜ KONTROLÜ
+        // -------------------------------------------------------------------------
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuIcon = document.getElementById('mobileMenuIcon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const isHidden = mobileMenu.classList.contains('hidden');
+            mobileMenuIcon.className = isHidden ? 'fas fa-bars text-lg' : 'fas fa-times text-lg';
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuIcon.className = 'fas fa-bars text-lg';
+            });
+        });
+
+        // -------------------------------------------------------------------------
+        // 2. ETKİLEŞİMLİ pH & AMONYAK KALİBRASYON LABORATUVARI
+        // -------------------------------------------------------------------------
+        const phSlider = document.getElementById('phRangeSlider');
+        const phValueDisplay = document.getElementById('phValueDisplay');
+        const nh3Level = document.getElementById('nh3Level');
+        const storageHours = document.getElementById('storageHours');
+        const rgbCodeDisplay = document.getElementById('rgbCodeDisplay');
+        const chemicalStateText = document.getElementById('chemicalStateText');
+        const indicatorSwatch = document.getElementById('indicatorSwatch');
+        const swatchLabel = document.getElementById('swatchLabel');
+        const swatchPh = document.getElementById('swatchPh');
+        const mobileAppAlert = document.getElementById('mobileAppAlert');
+        const mobileAlertIcon = document.getElementById('mobileAlertIcon');
+        const mobileAlertTitle = document.getElementById('mobileAlertTitle');
+        const mobileAlertDesc = document.getElementById('mobileAlertDesc');
+
+        function updatePhLaboratory(phVal) {
+            const ph = parseFloat(phVal);
+            phValueDisplay.textContent = `pH ${ph.toFixed(1)}`;
+            swatchPh.textContent = `pH ${ph.toFixed(1)}`;
+
+            let r, g, b, label, nh3Text, hoursText, chemText, appTitle, appDesc, borderCls, bgCls, iconBg, iconCls, titleColor;
+
+            if (ph < 4.5) {
+                // Kuvvetli Asidik (Süt ürünlerinde laktik asit birikimi veya asidik ortam)
+                r = 255; g = 42; b = 109;
+                label = 'ASİDİK';
+                nh3Text = '0 ppm (Asidik)';
+                hoursText = 'Süt: Ekşime Riski';
+                chemText = 'Flavilyum katyonu baskın (kırmızı spektrum). Süt ürünlerinde laktik asit artışına bağlı asidik bozulma göstergesi.';
+                appTitle = 'ASİDİK ORTAM — Süt Ürünlerinde Laktik Asit Uyarısı';
+                appDesc = 'Et ürünlerinde asidik koruma; süt ürünlerinde ise fermantasyon/ekşime belirtisi.';
+                borderCls = 'border-rose-500/60'; bgCls = 'bg-rose-950/60'; iconBg = 'bg-rose-500'; iconCls = 'fas fa-exclamation-triangle'; titleColor = 'text-rose-400';
+            } else if (ph >= 4.5 && ph <= 6.5) {
+                // Taze Bölge (pH < 6.5 Parlak Pembe)
+                r = 232; g = 67; b = 147;
+                label = 'TAZE';
+                nh3Text = `${Math.round((ph - 4.5) * 3)} ppm (Güvenli)`;
+                hoursText = '0 - 6 Saat (+4°C Taze)';
+                chemText = 'Flavilyum katyonu ve nötr kinonoidal baz dengesi: Parlak pembe ışık yansıması. Gıda taze ve tüketime tamamen uygun.';
+                appTitle = 'TÜKETİME UYGUN — Taze Ürün (pH < 6.5)';
+                appDesc = 'Soğuk zincir korunmuş, uçucu bazik azotlu bileşik (amonyak) birikimi yok.';
+                borderCls = 'border-freshGreen/60'; bgCls = 'bg-emerald-950/60'; iconBg = 'bg-freshGreen'; iconCls = 'fas fa-check-circle'; titleColor = 'text-freshGreen';
+            } else if (ph > 6.5 && ph <= 7.5) {
+                // Geçiş / Nötr Bölge (Mor -> Mavi-Gri)
+                r = 142; g = 68; b = 173;
+                label = 'DİKKAT';
+                nh3Text = `${Math.round((ph - 6.0) * 18)} ppm (Artıyor)`;
+                hoursText = '12 - 18 Saat (22°C)';
+                chemText = 'Kinonoidal baz ve karbinol psödobaz geçişi: Mor-mavi tonlara kayma. Mikrobiyal protein parçalanması ve uçucu amin salınımı başladı.';
+                appTitle = 'DİKKAT — Hızlı Tüketin (Başlangıç Bozulma)';
+                appDesc = 'Tepe boşluğunda uçucu aminler yükseliyor. Soğuk zincir kontrol edilmeli.';
+                borderCls = 'border-warnAmber/60'; bgCls = 'bg-amber-950/60'; iconBg = 'bg-warnAmber'; iconCls = 'fas fa-clock'; titleColor = 'text-warnAmber';
+            } else if (ph > 7.5 && ph <= 10.2) {
+                // Bazik Bozulma Bölgesi (Yeşil -> Koyu Yeşil)
+                r = 39; g = 174; b = 96;
+                label = 'BOZULMUŞ';
+                nh3Text = `${Math.round((ph - 6.5) * 35)} ppm (Kritik NH₃)`;
+                hoursText = '24+ Saat (Bozulma)';
+                chemText = 'Anyonik kinonoidal yapı: Amonyak buharı (NH₃) etkisiyle antosiyanin halkaları bükülerek ışığı yeşil dalga boyunda kırar.';
+                appTitle = 'BOZULMUŞ — Tüketmeyin! (pH > 7.5)';
+                appDesc = 'Yüksek uçucu amonyak ve mikrobiyal bozulma tespit edildi. Gıda güvenliği riski!';
+                borderCls = 'border-alertRed/70'; bgCls = 'bg-rose-950/80'; iconBg = 'bg-alertRed'; iconCls = 'fas fa-times-circle'; titleColor = 'text-alertRed';
+            } else {
+                // Kuvvetli Bazik (pH > 10.2 Sarı-Yeşil Kalkon)
+                r = 212; g = 172; b = 13;
+                label = 'İLERİ BOZULMA';
+                nh3Text = '140+ ppm (Aşırı Bazik)';
+                hoursText = '48+ Saat (İleri Kokuşma)';
+                chemText = 'Kalkon (chalcone) açık halka formu: İleri düzey bazik ortamda sarı-yeşil renk dönüşümü.';
+                appTitle = 'TEHLİKELİ — İleri Düzey Bozulma (Tüketmeyin)';
+                appDesc = 'Ambalaj içi yüksek bazik gaz birikimi. Ürünü derhal imha edin.';
+                borderCls = 'border-alertRed/80'; bgCls = 'bg-red-950/80'; iconBg = 'bg-alertRed'; iconCls = 'fas fa-skull-crossbones'; titleColor = 'text-alertRed';
+            }
+
+            phValueDisplay.style.color = `rgb(${r}, ${g}, ${b})`;
+            indicatorSwatch.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+            swatchLabel.textContent = label;
+            nh3Level.textContent = nh3Text;
+            storageHours.textContent = hoursText;
+            rgbCodeDisplay.textContent = `RGB(${r}, ${g}, ${b})`;
+            chemicalStateText.textContent = chemText;
+
+            mobileAppAlert.className = `p-4 rounded-2xl border flex items-center justify-between gap-4 transition-all ${borderCls} ${bgCls}`;
+            mobileAlertIcon.className = `w-10 h-10 rounded-xl text-deepbg flex items-center justify-center text-lg font-bold shrink-0 ${iconBg}`;
+            mobileAlertIcon.innerHTML = `<i class="${iconCls}"></i>`;
+            mobileAlertTitle.className = `text-sm sm:text-base font-extrabold ${titleColor}`;
+            mobileAlertTitle.textContent = appTitle;
+            mobileAlertDesc.textContent = appDesc;
+        }
+
+        phSlider.addEventListener('input', (e) => updatePhLaboratory(e.target.value));
+
+        function setPhPreset(val) {
+            phSlider.value = val;
+            updatePhLaboratory(val);
+        }
+
+        // İlk yüklemede pH 6.0 durumunu başlat
+        updatePhLaboratory(6.0);
+
+        // -------------------------------------------------------------------------
+        // 3. BARKOD / RFID KARŞILAŞTIRMA TABLOSU FİLTRELEME
+        // -------------------------------------------------------------------------
+        function filterTechTable(category, btnEl) {
+            document.querySelectorAll('.tech-filter-btn').forEach(btn => {
+                btn.className = 'tech-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:border-coldCyan';
+            });
+            btnEl.className = 'tech-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-coldCyan text-deepbg';
+
+            document.querySelectorAll('.tech-row').forEach(row => {
+                if (category === 'all' || row.getAttribute('data-tech') === category) {
+                    row.classList.remove('hidden');
+                } else {
+                    row.classList.add('hidden');
+                }
+            });
+        }
+
+        // -------------------------------------------------------------------------
+        // 4. ETKİLEŞİMLİ ZİHİN HARİTASI (MIND MAP EXPAND / COLLAPSE)
+        // -------------------------------------------------------------------------
+        function toggleMindNode(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('.fa-chevron-down');
+            content.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        function toggleAllMindMap(expand) {
+            document.querySelectorAll('.mindmap-content').forEach(content => {
+                if (expand) content.classList.remove('hidden');
+                else content.classList.add('hidden');
+            });
+            document.querySelectorAll('#mindMapContainer .fa-chevron-down').forEach(icon => {
+                if (expand) icon.classList.add('rotate-180');
+                else icon.classList.remove('rotate-180');
+            });
+        }
+
+        // -------------------------------------------------------------------------
+        // 5. FRESH GUARD SOĞUK ZİNCİR OPERASYON SİMÜLASYONU (CANLI MOTOR)
+        // -------------------------------------------------------------------------
+        const fgZoneDefaults = [
+            { id: 'A-01', name: 'Depo A · Meyve', temp: 2.8, hum: 78, target: 3, door: false, comp: true, stock: 4 },
+            { id: 'B-02', name: 'Depo B · Sebze', temp: 4.1, hum: 82, target: 4, door: false, comp: true, stock: 4 },
+            { id: 'C-03', name: 'Depo C · Protein', temp: 1.9, hum: 71, target: 2, door: false, comp: true, stock: 4 }
+        ];
+
+        let fgZones, fgElapsed = 0, fgEnergy = 100, fgBudget = 12500, fgSafety = 100, fgDelivered = 0;
+        let fgStarted = false, fgPaused = false, fgInterval = null, fgLogs = [];
+
+        const fgMoney = n => '₺' + Math.round(n).toLocaleString('tr-TR');
+
+        function fgInit() {
+            fgZones = fgZoneDefaults.map(z => ({ ...z }));
+            fgElapsed = 0;
+            fgEnergy = 100;
+            fgBudget = 12500;
+            fgSafety = 100;
+            fgDelivered = 0;
+            fgStarted = false;
+            fgPaused = false;
+            fgLogs = [];
+            document.getElementById('fgStartBtn').textContent = '▶ Operasyonu Başlat';
+            document.getElementById('fgResultBanner').classList.add('hidden');
+            fgRender();
+            fgAddLog('Sistem hazır. IoT sıcaklık, nem ve RFID sensörleri çevrimiçi.');
+        }
+
+        function fgStartSim() {
+            if (fgStarted && !fgPaused) return;
+            fgStarted = true;
+            fgPaused = false;
+            document.getElementById('fgStartBtn').textContent = '▶ Operasyon Aktif';
+            if (fgInterval) clearInterval(fgInterval);
+            fgInterval = setInterval(fgTick, 1000);
+            fgAddLog('Operasyon başladı. LSGR & LPCMCI yapay zeka izlemesi devrede.');
+        }
+
+        function fgPauseSim() {
+            fgPaused = true;
+            if (fgInterval) clearInterval(fgInterval);
+            document.getElementById('fgStartBtn').textContent = '▶ Devam Et';
+            fgAddLog('Operasyon duraklatıldı.');
+        }
+
+        function fgTick() {
+            if (fgPaused || !fgStarted) return;
+            fgElapsed++;
+            fgEnergy = Math.max(0, fgEnergy - 0.18);
+            fgBudget -= 2.5;
+
+            fgZones.forEach(z => {
+                if (z.door) {
+                    z.temp += 0.24;
+                    z.hum += 0.15;
+                } else if (z.comp) {
+                    z.temp += (z.target - z.temp) * 0.08;
+                } else {
+                    z.temp += 0.16;
+                }
+                z.temp += (Math.random() - 0.5) * 0.10;
+                z.hum += (Math.random() - 0.5) * 0.6;
+                z.hum = Math.max(55, Math.min(95, z.hum));
+            });
+
+            // Planlı Olay Tetikleyicileri
+            if (fgElapsed === 17) {
+                fgZones[1].door = true;
+                fgAddLog('⚠️ UYARI: Depo B kapısı açık kaldı! Sıcak hava girişi algılandı.');
+            }
+            if (fgElapsed === 30) {
+                fgZones[2].comp = false;
+                fgAddLog('⚠️ KRİTİK: Depo C kompresör arızası! Teknik bakım gerekiyor.');
+            }
+            if (fgElapsed === 47) {
+                fgZones[0].door = true;
+                fgAddLog('⚠️ UYARI: Depo A kapı sensörü açık bildiriyor.');
+            }
+
+            if (fgElapsed % 12 === 0) {
+                const risk = fgZones.some(z => z.temp > z.target + 2);
+                if (risk) {
+                    fgSafety = Math.max(0, fgSafety - 4);
+                    fgAddLog('Sıcaklık kırılımı nedeniyle pH etiketleri yeşile kayıyor; güvenlik -4.');
+                } else {
+                    fgSafety = Math.min(100, fgSafety + 1);
+                }
+            }
+
+            if (fgElapsed >= 90) {
+                fgFinish();
+                return;
+            }
+            fgRender();
+        }
+
+        function fgRender() {
+            document.getElementById('fgTime').textContent = `${String(Math.floor(fgElapsed / 60)).padStart(2, '0')}:${String(fgElapsed % 60).padStart(2, '0')}`;
+            const safetyEl = document.getElementById('fgSafety');
+            safetyEl.textContent = Math.round(fgSafety) + '%';
+            safetyEl.className = 'text-2xl font-black font-mono mt-1 ' + (fgSafety > 70 ? 'text-freshGreen' : fgSafety > 40 ? 'text-warnAmber' : 'text-alertRed');
+
+            document.getElementById('fgBudget').textContent = fgMoney(fgBudget);
+            document.getElementById('fgEnergy').textContent = Math.round(fgEnergy) + '%';
+            document.getElementById('fgDelivery').textContent = `${fgDelivered} / 12`;
+
+            // Depo Kartları
+            document.getElementById('fgZones').innerHTML = fgZones.map(z => {
+                const isCrit = z.temp > z.target + 2;
+                const isWarn = z.temp > z.target + 1;
+                const riskColor = isCrit ? 'text-alertRed' : isWarn ? 'text-warnAmber' : 'text-freshGreen';
+                const statusText = isCrit ? 'KRİTİK RİSK' : isWarn ? 'RİSK YÜKSELİYOR' : 'STABİL';
+                const barColor = isCrit ? '#ff647d' : isWarn ? '#ffbd59' : '#51d6e8';
+                const pct = Math.min(100, Math.max(8, (z.temp + 2) * 13));
+
+                return `
+                    <div class="p-3.5 rounded-xl bg-[#0e2032] border ${isCrit ? 'border-alertRed' : isWarn ? 'border-warnAmber/60' : 'border-slate-800'} space-y-2">
+                        <div class="flex items-center justify-between">
+                            <strong class="text-xs text-white">${z.name}</strong>
+                            ${!z.comp ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-alertRed/20 text-alertRed font-mono">ARIZA</span>' : ''}
+                        </div>
+                        <div class="text-2xl font-black font-mono ${riskColor}">${z.temp.toFixed(1)}°C</div>
+                        <div class="text-[10px] font-extrabold ${riskColor}">${statusText}</div>
+                        <div class="sim-bar"><span style="width:${pct}%; background:${barColor}"></span></div>
+                        <div class="text-[11px] text-slate-400">Nem ${Math.round(z.hum)}% · Hedef ${z.target}°C</div>
+                        <div class="flex flex-wrap gap-1 pt-1">
+                            <button onclick="fgCool('${z.id}')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[10px] font-bold text-coldCyan">− Soğut</button>
+                            <button onclick="fgToggleDoor('${z.id}')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[10px] font-bold ${z.door ? 'text-alertRed' : 'text-slate-300'}">${z.door ? 'Kapıyı Kapat' : 'Kapı'}</button>
+                            <button onclick="fgTransfer('${z.id}')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[10px] font-bold text-freshGreen">Transfer</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Parti & pH İndikatör Tablosu
+            const lots = [
+                ['A104', 'Elma', 'A-01', fgZones[0].temp],
+                ['B209', 'Salata/Domates', 'B-02', fgZones[1].temp],
+                ['C312', 'Tavuk Göğsü', 'C-03', fgZones[2].temp],
+                ['B231', 'Ispanak', 'B-02', fgZones[1].temp],
+                ['C330', 'Taze Balık', 'C-03', fgZones[2].temp]
+            ];
+
+            document.getElementById('fgInventory').innerHTML = lots.map(l => {
+                const targetTemp = fgZoneDefaults.find(z => z.id === l[2]).target;
+                const critical = l[3] > targetTemp + 2;
+                const warning = l[3] > targetTemp + 1;
+                const badgeColor = critical ? 'bg-freshGreen text-deepbg' : warning ? 'bg-bioPurple text-white' : 'bg-bioPink text-white';
+                const labelText = critical ? 'Yeşil (pH > 7.5 Risk)' : warning ? 'Mor (pH 7.0 Dikkat)' : 'Pembe (pH 6.0 Taze)';
+
+                return `
+                    <tr>
+                        <td class="py-2.5 px-2 font-mono font-bold text-coldCyan">${l[0]}</td>
+                        <td class="py-2.5 px-2 font-semibold text-white">${l[1]}</td>
+                        <td class="py-2.5 px-2 text-slate-400">${l[2]}</td>
+                        <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeColor}">${labelText}</span></td>
+                        <td class="py-2.5 px-2 text-right">
+                            <button onclick="fgScanLot('${l[0]}')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-coldCyan hover:text-deepbg text-[10px] font-bold transition-colors">RFID Tara</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            // AI Sensör Özeti
+            const avg = fgZones.reduce((a, z) => a + z.temp, 0) / fgZones.length;
+            const hum = fgZones.reduce((a, z) => a + z.hum, 0) / fgZones.length;
+            document.getElementById('fgAvgTemp').textContent = avg.toFixed(1) + '°C';
+            document.getElementById('fgAvgHum').textContent = Math.round(hum) + '%';
+            document.getElementById('fgCo2').textContent = Math.round(600 + Math.max(0, avg - 3) * 45) + ' ppm';
+            const anyDoorOpen = fgZones.some(z => z.door);
+            const doorEl = document.getElementById('fgDoor');
+            doorEl.textContent = anyDoorOpen ? 'AÇIK UYARI!' : 'Kapalı';
+            doorEl.className = 'text-base font-mono ' + (anyDoorOpen ? 'text-alertRed font-black' : 'text-freshGreen');
+
+            const riskZone = fgZones.find(z => z.temp > z.target + 1.5 || !z.comp || z.door);
+            const aiEl = document.getElementById('fgAiAlert');
+            if (riskZone) {
+                aiEl.className = 'p-3.5 rounded-xl bg-rose-950/50 border-l-4 border-l-alertRed text-xs text-slate-100 leading-relaxed';
+                aiEl.innerHTML = `<strong>LPCMCI Öngörüsü:</strong> ${riskZone.name} bölgesinde sıcaklık kırılımı riski! ${!riskZone.comp ? 'Kompresör arızalı. ' : ''}${riskZone.door ? 'Kapı açık. ' : ''}Mevcut ${riskZone.temp.toFixed(1)}°C (Hedef ${riskZone.target}°C). Müdahale öneriliyor.`;
+            } else {
+                aiEl.className = 'p-3.5 rounded-xl bg-emerald-950/40 border-l-4 border-l-freshGreen text-xs text-slate-200 leading-relaxed';
+                aiEl.innerHTML = '<strong>AI Tahmin:</strong> Gecikmeli sıcaklık ve nem parametreleri stabil. Kritik sıcaklık kırılımı öngörülmüyor.';
+            }
+        }
+
+        function fgCool(id) {
+            const z = fgZones.find(x => x.id === id);
+            if (fgEnergy < 8 || fgBudget < 150) { fgAddLog('Soğutma için enerji veya bütçe yetersiz!'); return; }
+            z.temp -= 0.65; fgEnergy -= 8; fgBudget -= 150; fgSafety = Math.min(100, fgSafety + 1);
+            fgAddLog(`${z.name} soğutması güçlendirildi (-0,65°C).`);
+            fgRender();
+        }
+
+        function fgToggleDoor(id) {
+            const z = fgZones.find(x => x.id === id);
+            z.door = !z.door;
+            if (!z.door) { z.temp -= 0.15; fgAddLog(`${z.name} kapısı kapatıldı.`); }
+            else fgAddLog(`${z.name} kapısı açıldı.`);
+            fgRender();
+        }
+
+        function fgCloseDoors() {
+            fgZones.forEach(z => z.door = false);
+            fgAddLog('Tüm depo kapıları sensör komutuyla kapatıldı.');
+            fgRender();
+        }
+
+        function fgEmergencyCooling() {
+            if (fgEnergy < 20 || fgBudget < 600) { fgAddLog('Acil soğutma için enerji veya bütçe yetersiz.'); return; }
+            fgZones.forEach(z => z.temp -= 0.55);
+            fgEnergy -= 20; fgBudget -= 600; fgSafety = Math.min(100, fgSafety + 2);
+            fgAddLog('Acil soğutma tüm depolarda devreye alındı (-20% enerji, -₺600).');
+            fgRender();
+        }
+
+        function fgRepair() {
+            const z = fgZones.find(x => !x.comp);
+            if (!z) { fgAddLog('Aktif kompresör arızası bulunmuyor.'); return; }
+            if (fgBudget < 900) { fgAddLog('Kompresör bakımı için bütçe yetersiz (₺900).'); return; }
+            z.comp = true; fgBudget -= 900;
+            fgAddLog(`${z.name} kompresörü onarıldı (-₺900).`);
+            fgRender();
+        }
+
+        function fgTransfer(id) {
+            const z = fgZones.find(x => x.id === id);
+            if (fgBudget < 250) { fgAddLog('Transfer bütçesi yetersiz.'); return; }
+            z.temp -= 0.35; fgBudget -= 250; fgSafety = Math.min(100, fgSafety + 2);
+            fgAddLog(`${z.name}: Riskli kasalar güvenli soğuk bölgeye transfer edildi (-₺250).`);
+            fgRender();
+        }
+
+        function fgShip() {
+            if (fgDelivered >= 12) { fgAddLog('Tüm sevkiyat hedefleri tamamlandı!'); return; }
+            const stable = fgZones.filter(z => z.temp <= z.target + 1 && z.comp && !z.door).length;
+            if (stable < 1) { fgAddLog('Sevkiyat için en az bir stabil soğuk depo gerekli!'); return; }
+            const amount = Math.min(3, 12 - fgDelivered);
+            fgDelivered += amount; fgBudget += 350 * amount; fgSafety = Math.min(100, fgSafety + 1);
+            fgAddLog(`🚚 ${amount} parti güvenli sevkiyata çıkarıldı (+₺${amount * 350}).`);
+            fgRender();
+        }
+
+        function fgScanAll() {
+            fgBudget -= 25; fgSafety = Math.min(100, fgSafety + 2);
+            fgAddLog('📡 RFID toplu tarama tamamlandı: Parti kimlikleri ve pH etiketleri doğrulandı (+2 Güvenlik).');
+            fgRender();
+        }
+
+        function fgScanLot(code) {
+            fgBudget -= 10; fgSafety = Math.min(100, fgSafety + 1);
+            fgAddLog(`QR/RFID ${code} okutuldu: Dış izlenebilirlik zinciri doğrulandı (+1 Güvenlik).`);
+            fgRender();
+        }
+
+        function fgAddLog(msg) {
+            fgLogs.unshift({ t: fgElapsed, msg });
+            fgLogs = fgLogs.slice(0, 25);
+            document.getElementById('fgLog').innerHTML = fgLogs.map(x => `
+                <div class="p-2 rounded-lg bg-slate-900/90 border border-slate-800/80 text-slate-300">
+                    <strong class="text-coldCyan font-mono">${String(Math.floor(x.t / 60)).padStart(2, '0')}:${String(x.t % 60).padStart(2, '0')}</strong> · ${x.msg}
+                </div>
+            `).join('');
+        }
+
+        function fgFinish() {
+            clearInterval(fgInterval);
+            fgStarted = false;
+            const score = Math.max(0, Math.min(100, Math.round(fgSafety * 0.55 + Math.max(0, fgEnergy) * 0.15 + Math.min(100, fgDelivered * 8) * 0.2 + Math.max(0, Math.min(100, fgBudget / 125)) * 0.1)));
+            const title = score >= 80 ? 'Başarılı Soğuk Zincir Operasyonu!' : score >= 55 ? 'Operasyon Tamamlandı' : 'Kritik Sıcaklık İhlali Oluştu';
+            const text = score >= 80
+                ? 'IoT sensör verilerini ve LPCMCI uyarılarını başarıyla yönettiniz. Gıda firesini önleyerek BM SKA-2 hedefine katkı sağladınız.'
+                : 'Bazı depolarda sıcaklık eşiği aşıldı. Kapı sensörlerine ve kompresör arızalarına daha erken müdahale etmeyi deneyin.';
+
+            document.getElementById('fgResultTitle').textContent = title;
+            document.getElementById('fgResultText').textContent = text;
+            document.getElementById('fgResultStats').innerHTML = `
+                <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800"><span class="text-[11px] text-slate-400 block">Performans Skoru</span><strong class="text-xl font-black text-freshGreen">${score} / 100</strong></div>
+                <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800"><span class="text-[11px] text-slate-400 block">Gıda Güvenliği</span><strong class="text-xl font-black text-white">${Math.round(fgSafety)}%</strong></div>
+                <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800"><span class="text-[11px] text-slate-400 block">Teslimat</span><strong class="text-xl font-black text-coldCyan">${fgDelivered} / 12</strong></div>
+                <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800"><span class="text-[11px] text-slate-400 block">Kalan Bütçe</span><strong class="text-xl font-black text-warnAmber">${fgMoney(fgBudget)}</strong></div>
+            `;
+            document.getElementById('fgResultBanner').classList.remove('hidden');
+            fgAddLog('90 saniyelik operasyon tamamlandı. Performans raporu oluşturuldu.');
+        }
+
+        function fgResetSim() {
+            if (fgInterval) clearInterval(fgInterval);
+            fgInit();
+        }
+
+        // Simülasyonu başlangıç durumuna getir
+        fgInit();
+    </script>
+</body>
+</html>
